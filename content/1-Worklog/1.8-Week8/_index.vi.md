@@ -1,29 +1,36 @@
 ---
 title: "Worklog Tuần 8"
-date: 2026-11-09
+date: 2026-11-23
 weight: 8
 chapter: false
+draft: false
 pre: " <b> 1.8. </b> "
 ---
 
 ### Mục tiêu tuần 8:
 
-* Hoàn thiện luồng phân tích trạng thái và định dạng metadata sự kiện.
-* Tích hợp HTTP API với Lambda Event Writer để tiếp nhận metadata.
-* Tích hợp Lambda Event Reader để truy vấn lịch sử sự kiện.
+* Hoàn thiện thiết kế metadata.
+* Nghiên cứu cơ chế buffer, retry và chống trùng.
+* Thiết kế API tiếp nhận sự kiện.
+* Xác định phương án lưu trữ và truy vấn DynamoDB.
+* Chuẩn bị kiểm thử tích hợp.
 
-### Nội dung công việc theo tuần:
+### Các công việc cần triển khai trong tuần này:
 
-| STT | Công việc | Tài liệu tham khảo |
-| --- | --- | --- |
-| 1 | Hoàn thiện luồng phân tích trạng thái và định dạng metadata sự kiện. | Proposal – Driver Drowsiness & Distraction Detection |
-| 2 | Xử lý event_id, Local Event Buffer và cơ chế retry. | Proposal – Driver Drowsiness & Distraction Detection |
-| 3 | Tích hợp HTTP API với Lambda Event Writer để tiếp nhận metadata. | <https://docs.aws.amazon.com/lambda/> |
-| 4 | Tích hợp DynamoDB và cơ chế Conditional PutItem chống ghi trùng. | <https://docs.aws.amazon.com/amazondynamodb/> |
-| 5 | Tích hợp Lambda Event Reader để truy vấn lịch sử sự kiện. | <https://docs.aws.amazon.com/amazondynamodb/> |
+Lịch trong bảng được phân bổ theo kế hoạch tại Proposal; ngày hoàn thành là mốc dự kiến, không phải xác nhận công việc đã hoàn tất.
 
-### Kết quả đạt được:
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Rà soát luồng phân tích trạng thái theo thời gian.<br>- Xác định các trường metadata gồm event_id, device_id, loại sự kiện và thời gian.<br>- Phân biệt dữ liệu đặc trưng với hình ảnh thô.<br>- Xác định cách biểu diễn thời lượng sự kiện. | 23/11/2026 | 23/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/> |
+| 3 | - Thiết kế định danh ổn định cho mỗi sự kiện.<br>- Nghiên cứu Local Event Buffer và lưu metadata chưa đồng bộ.<br>- Đề xuất retry có giới hạn và backoff.<br>- Phân tích tình huống gián đoạn mạng và gửi lại. | 24/11/2026 | 24/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/> |
+| 4 | - Thiết kế POST /events trên HTTP API.<br>- Xác định trách nhiệm kiểm tra dữ liệu của Lambda Event Writer.<br>- Nghiên cứu cấu trúc phản hồi và mã trạng thái HTTP.<br>- Xác định yêu cầu xác thực thiết bị gửi dữ liệu. | 25/11/2026 | 25/11/2026 | <https://docs.aws.amazon.com/apigateway/><br><https://docs.aws.amazon.com/lambda/> |
+| 5 | - Nghiên cứu thiết kế bảng DynamoDB theo event_id.<br>- Tìm hiểu Conditional PutItem để tránh tạo bản ghi trùng.<br>- Phân tích cách nhận biết sự kiện đã được đồng bộ.<br>- Rà soát chỉ mục dự kiến cho truy vấn theo phạm vi thiết bị và thời gian. | 26/11/2026 | 26/11/2026 | <https://docs.aws.amazon.com/amazondynamodb/> |
+| 6 | - Thiết kế GET /events và Lambda Event Reader.<br>- Xác định yêu cầu phân trang và giới hạn phạm vi truy vấn.<br>- Tổng hợp luồng Edge AI đến API và cơ sở dữ liệu.<br>- Lập danh sách kiểm thử tích hợp và đồng bộ còn cần thực hiện. | 27/11/2026 | 27/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/apigateway/><br><https://docs.aws.amazon.com/amazondynamodb/> |
 
-* Hoàn thành tích hợp giữa pipeline Edge AI và backend AWS để truyền và xử lý metadata sự kiện.
-* Kiến trúc backend sử dụng API Gateway HTTP API, Lambda Event Writer, Lambda Event Reader và DynamoDB để tiếp nhận, lưu trữ và truy vấn lịch sử sự kiện.
-* Thiết kế cơ chế định danh sự kiện, ghi có điều kiện và đồng bộ dữ liệu nhằm hỗ trợ xử lý sự kiện trùng và gián đoạn kết nối.
+### Kết quả đạt được tuần 8:
+
+* Xác định cấu trúc metadata và định danh sự kiện dự kiến.
+* Hoàn thiện thiết kế backend gồm HTTP API, Lambda Writer/Reader và DynamoDB.
+* Xác định hướng xử lý trùng lặp và mất mạng.
+* Xác định phạm vi kiểm thử xác thực, truy vấn và đồng bộ.
+* Triển khai cloud đầu cuối và cơ chế retry vẫn cần được xác nhận.

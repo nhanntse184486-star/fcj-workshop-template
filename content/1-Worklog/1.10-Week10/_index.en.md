@@ -1,29 +1,36 @@
 ---
 title: "Week 10 Worklog"
-date: 2026-11-23
+date: 2026-11-25
 weight: 10
 chapter: false
+draft: false
 pre: " <b> 1.10. </b> "
 ---
 
 ### Week 10 Objectives:
 
-* Consolidate the implementation results of the Edge AI and AWS Cloud system.
-* Complete the bilingual proposal and architecture diagram on the report website.
-* Organize the technical content for project presentation and review.
+* Consolidate project status and architecture.
+* Prepare test scenarios.
+* Review proposal and estimated costs.
+* Finalize report and workshop documentation.
+* Prepare demo, evidence and submission materials.
 
-### Weekly work activities:
+### Tasks to be carried out this week:
 
-| No. | Task | Reference Material |
-| --- | --- | --- |
-| 1 | Consolidate the architecture and implementation results of Edge AI, the AWS backend and the dashboard. | Proposal – Driver Drowsiness & Distraction Detection |
-| 2 | Organize test scenarios involving network connectivity, duplicate events, JWT authentication and lighting conditions. | Proposal – Driver Drowsiness & Distraction Detection |
-| 3 | Complete the Vietnamese and English proposal content. | <https://hcm-rules.awsfcaj.com/> |
-| 4 | Integrate the architecture diagram into both proposal versions on the report website. | <https://gohugo.io/> |
-| 5 | Consolidate system data flows and functions for the project presentation. | Proposal – Driver Drowsiness & Distraction Detection |
+The dates below follow the proposal schedule. Completion dates are target dates, not confirmation that the tasks were completed.
 
-### Achievements:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Consolidate the architecture and Edge-to-AWS data flow.<br>- Separate developed components from planned components.<br>- Review API, Lambda, DynamoDB and dashboard roles.<br>- Prepare prototype presentation materials. | 07/12/2026 | 07/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/> |
+| 3 | - Prepare safe stationary tests for lighting and head angle.<br>- Plan network-loss and duplicate-event scenarios.<br>- Define JWT and data-authorization tests.<br>- Prepare documentation of results and prototype limitations. | 08/12/2026 | 08/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/> |
+| 4 | - Review the Vietnamese and English proposal.<br>- Cross-check AWS services against the architecture diagram.<br>- Review cost assumptions and AWS Pricing Calculator.<br>- Consolidate remaining pre-submission updates. | 09/12/2026 | 09/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/><br><https://calculator.aws/> |
+| 5 | - Review workshop documentation and resource cleanup instructions.<br>- Check Hugo report links and images.<br>- Compare bilingual report content.<br>- Prepare GitHub Pages publication checks. | 10/12/2026 | 10/12/2026 | <https://gohugo.io/><br><https://docs.github.com/en/pages> |
+| 6 | - Consolidate worklogs, proposal, blogs, events, self-assessment and feedback.<br>- Review outstanding evidence.<br>- Prepare demo materials and learning summary.<br>- Finalize the submission package according to the confirmed schedule. | 11/12/2026 | 11/12/2026 | <https://hcm-rules.awsfcaj.com/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/> |
 
-* Completed the Driver Drowsiness & Distraction Detection project, including Edge AI, the AWS backend and the dashboard.
-* Completed the Vietnamese and English proposal content and integrated the architecture diagram into the Hugo report website.
-* Consolidated the project’s technical content, including edge image processing, metadata storage, event-history queries and dashboard presentation.
+### Week 10 Expected Outcomes:
+
+* Bilingual report and architecture reviewed for consistency.
+* Test scenarios and actual results documented separately.
+* Estimated costs distinguished from invoices or measured costs.
+* Workshop, demo and cleanup materials prepared.
+* Report package consolidated for submission according to the confirmed schedule.
