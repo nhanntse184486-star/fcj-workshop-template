@@ -9,28 +9,26 @@ pre: " <b> 1.10. </b> "
 
 ### Mục tiêu tuần 10:
 
-* Tổng hợp trạng thái dự án và sơ đồ kiến trúc.
-* Chuẩn bị các kịch bản kiểm thử.
-* Rà soát Proposal và chi phí dự kiến.
-* Hoàn thiện tài liệu báo cáo và Workshop.
-* Chuẩn bị demo, minh chứng và hồ sơ nộp.
+* Rà soát log group của Lambda.
+* Rà soát dự toán chung khoảng 2,60 USD/tháng.
+* Rà soát kịch bản kiểm thử khi đứng yên cho nhắm mắt, ngáp và chuyển động đầu.
+* Tổng hợp Proposal và Workshop chung.
+* Tổng hợp Worklog, Blog và Event.
 
 ### Các công việc cần triển khai trong tuần này:
 
-Lịch trong bảng được phân bổ theo kế hoạch tại Proposal; ngày hoàn thành là mốc dự kiến, không phải xác nhận công việc đã hoàn tất.
+Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Tổng hợp sơ đồ kiến trúc và luồng dữ liệu từ Edge đến AWS.<br>- Phân loại thành phần đã phát triển và thành phần còn dự kiến.<br>- Đối chiếu vai trò của API, Lambda, DynamoDB và Dashboard.<br>- Chuẩn bị nội dung trình bày nguyên mẫu. | 07/12/2026 | 07/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/> |
-| 3 | - Xây dựng kịch bản đánh giá điều kiện ánh sáng và góc đầu trong môi trường an toàn.<br>- Lập kịch bản mất mạng và gửi trùng sự kiện.<br>- Xác định kiểm thử JWT và quyền truy cập dữ liệu.<br>- Chuẩn bị cách ghi nhận kết quả và giới hạn của nguyên mẫu. | 08/12/2026 | 08/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/> |
-| 4 | - Rà soát Proposal tiếng Việt và tiếng Anh.<br>- Đối chiếu các dịch vụ AWS với sơ đồ kiến trúc.<br>- Xem xét giả định chi phí và AWS Pricing Calculator.<br>- Tổng hợp các nội dung cần cập nhật trước khi nộp. | 09/12/2026 | 09/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/> |
-| 5 | - Rà soát tài liệu Workshop và hướng dẫn dọn dẹp tài nguyên.<br>- Kiểm tra liên kết và hình ảnh trong báo cáo Hugo.<br>- Đối chiếu nội dung song ngữ.<br>- Chuẩn bị kiểm tra bản xuất bản trên GitHub Pages. | 10/12/2026 | 10/12/2026 | <https://gohugo.io/><br><https://docs.github.com/en/pages> |
-| 6 | - Tổng hợp Worklog, Proposal, Blog, Event, Self-Assessment và Feedback.<br>- Rà soát những minh chứng còn thiếu.<br>- Chuẩn bị nội dung demo và tổng kết kiến thức.<br>- Hoàn thiện hồ sơ nộp theo tiến độ được xác nhận. | 11/12/2026 | 11/12/2026 | <https://hcm-rules.awsfcaj.com/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/> |
+| 2 | - Rà soát log group của Lambda.<br>- tìm hiểu metrics lỗi và độ trễ API.<br>- xem xét cảnh báo CloudWatch.<br>- xác định dữ liệu nhạy cảm không nên ghi log. | 07/12/2026 | 07/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
+| 3 | - Rà soát dự toán chung khoảng 2,60 USD/tháng.<br>- đối chiếu sáu nhóm chi phí.<br>- tìm hiểu ngưỡng ngân sách 5 USD.<br>- phân biệt ước tính và chi phí thực tế. | 08/12/2026 | 08/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
+| 4 | - Rà soát kịch bản kiểm thử khi đứng yên cho nhắm mắt, ngáp và chuyển động đầu.<br>- xem xét lỗi webcam và mạng.<br>- phân tích kiểm tra đồng bộ và lịch sử.<br>- xác định minh chứng cần có cho số liệu định lượng. | 09/12/2026 | 09/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
+| 5 | - Tổng hợp Proposal và Workshop chung.<br>- kiểm tra điều hướng song ngữ và đường dẫn ảnh.<br>- rà soát hướng dẫn Cleanup.<br>- giữ tài nguyên dùng chung trong thời gian chấm điểm. | 10/12/2026 | 10/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
+| 6 | - Tổng hợp Worklog, Blog và Event.<br>- cập nhật tự đánh giá và góp ý.<br>- rà soát link demo chung.<br>- chuẩn bị báo cáo đã xuất bản để nộp. | 11/12/2026 | 11/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
 
-### Kết quả dự kiến tuần 10:
+### Kết quả tuần 10:
 
-* Báo cáo song ngữ và kiến trúc được rà soát nhất quán.
-* Kịch bản kiểm thử và kết quả thực tế được ghi nhận riêng.
-* Chi phí dự kiến được phân biệt với hóa đơn hoặc chi phí đã đo.
-* Tài liệu Workshop, demo và dọn dẹp tài nguyên được chuẩn bị.
-* Hồ sơ báo cáo được tổng hợp để nộp theo lịch xác nhận.
+* Proposal chung có kiến trúc, dự toán chi phí và đường dẫn demo; Workshop có hướng dẫn triển khai và Cleanup.
+* Báo cáo thực tập bao gồm 10 tuần, ba blog, ba sự kiện và tài liệu dự án chung bằng hai ngôn ngữ.
+* Con số chi phí là ước tính; các tuyên bố định lượng về hiệu năng và an toàn cần minh chứng kiểm thử riêng.

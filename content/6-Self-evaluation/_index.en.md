@@ -11,7 +11,7 @@ draft: false
 
 During my ten weeks in the **First Cloud AI Journey (FCAJ)** program at AWS, I expanded my knowledge of cloud computing and applied my Artificial Intelligence studies at FPT University to the development of a practical system. My learning progressed from AWS fundamentals, security, networking, storage, and computing to designing and deploying an application that combines AI and cloud technologies.
 
-The **Driver Drowsiness & Distraction Detection** project was a major outcome of my internship. I developed a system to detect signs of driver drowsiness and distraction using OpenCV, MediaPipe, and features such as EAR, MAR, and Head Pose. The system processes images on an edge device, sends event metadata to AWS, and provides a dashboard for reviewing event history. Through this project, I gained a better understanding of how to integrate computer vision with serverless architecture, manage access permissions, protect data, and consider operating costs.
+The **Driver Drowsiness & Distraction Detection** group project was a major outcome of the internship. The shared solution combines local computer vision and Vietnamese voice alerts with AWS serverless event storage and a web dashboard. Its updated design uses MediaPipe, MobileNetV3-Small, FastAPI, React and the AWS services documented in our Proposal and Workshop. My contribution to the group report includes consolidating technical content, maintaining the bilingual website and reviewing the project workflow. Through this collaboration, I gained a better understanding of integration, privacy, access permissions and cloud operating costs.
 
 In addition to the project, maintaining a worklog and collaborating on three technical blog articles helped me consolidate my knowledge, improve my ability to read English technical documentation, and communicate technical concepts in both languages.
 
@@ -26,10 +26,10 @@ In addition to the project, maintaining a worklog and collaborating on three tec
 | 5 | **Discipline** | Need to improve time management and maintain a consistent office attendance schedule. | ☐ | ✅ | ☐ |
 | 6 | **Willingness to improve** | Intend to continue developing cloud and AI capabilities. | ✅ | ☐ | ☐ |
 | 7 | **Communication** | Developed skills in explaining ideas and architecture clearly. | ☐ | ✅ | ☐ |
-| 8 | **Teamwork** | Collaborated on technical blog content with the group. | ✅ | ☐ | ☐ |
+| 8 | **Teamwork** | Collaborated on project documentation and technical blog content with the group. | ✅ | ☐ | ☐ |
 | 9 | **Professional conduct** | Emphasized clear documentation and information security awareness. | ✅ | ☐ | ☐ |
 | 10 | **Problem-solving** | Approached technical issues systematically; need to strengthen root-cause analysis. | ☐ | ✅ | ☐ |
-| 11 | **Project and team contribution** | Completed the personal project and contributed to shared technical content. | ✅ | ☐ | ☐ |
+| 11 | **Project and team contribution** | Contributed to the group project documentation and maintained my bilingual internship report. | ✅ | ☐ | ☐ |
 | 12 | **Overall assessment** | Achieved learning objectives and applied knowledge to a practical product. | ✅ | ☐ | ☐ |
 
 ### Strengths

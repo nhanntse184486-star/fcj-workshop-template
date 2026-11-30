@@ -9,28 +9,26 @@ pre: " <b> 1.9. </b> "
 
 ### Mục tiêu tuần 9:
 
-* Lập kế hoạch xác thực Cognito và JWT.
-* Thiết kế luồng truy vấn và giao diện Dashboard.
-* Nghiên cứu S3 private và CloudFront OAC.
-* Rà soát quyền IAM và giám sát CloudWatch.
-* Chuẩn bị kiểm thử bảo mật.
+* Rà soát cấu trúc frontend React 19 và Vite.
+* Rà soát lưu trữ trên S3 private.
+* Tìm hiểu phân phối qua CloudFront HTTPS.
+* Rà soát Dashboard và Cloud Sync.
+* Rà soát xu hướng theo tuần và phân bố vi phạm.
 
 ### Các công việc cần triển khai trong tuần này:
 
-Lịch trong bảng được phân bổ theo kế hoạch tại Proposal; ngày hoàn thành là mốc dự kiến, không phải xác nhận công việc đã hoàn tất.
+Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Tìm hiểu Amazon Cognito User Pool và luồng đăng nhập.<br>- Xác định cách cấp và sử dụng JWT.<br>- Lập kế hoạch cấu hình JWT authorizer trên API Gateway.<br>- Phân biệt xác thực danh tính và kiểm tra quyền đối với dữ liệu. | 30/11/2026 | 30/11/2026 | <https://docs.aws.amazon.com/cognito/><br><https://docs.aws.amazon.com/apigateway/> |
-| 3 | - Thiết kế kết nối Dashboard với GET /events.<br>- Xác định cách truyền token qua HTTPS.<br>- Lập kế hoạch xử lý phản hồi, phân trang và lỗi truy cập.<br>- Xác định cách giới hạn lịch sử theo phạm vi được phép. | 01/12/2026 | 01/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/apigateway/> |
-| 4 | - Thiết kế giao diện hiển thị lịch sử sự kiện.<br>- Xác định các trường thời gian, loại sự kiện và thời lượng.<br>- Xem xét trạng thái không có dữ liệu và lỗi kết nối.<br>- Chuẩn bị luồng kiểm thử giao diện bằng dữ liệu mẫu. | 02/12/2026 | 02/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/> |
-| 5 | - Lập kế hoạch lưu frontend trên S3 private.<br>- Nghiên cứu CloudFront Origin Access Control.<br>- Xác định cách phân phối frontend qua HTTPS.<br>- Rà soát Block Public Access và quyền truy cập origin. | 03/12/2026 | 03/12/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/> |
-| 6 | - Rà soát IAM theo nguyên tắc Least Privilege.<br>- Xác định log, metrics và cảnh báo CloudWatch.<br>- Nghiên cứu CloudTrail và AWS Budgets.<br>- Lập kế hoạch kiểm thử quyền truy cập và ghi log không chứa dữ liệu nhạy cảm. | 04/12/2026 | 04/12/2026 | <https://docs.aws.amazon.com/iam/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/><br><https://docs.aws.amazon.com/awscloudtrail/> |
+| 2 | - Rà soát cấu trúc frontend React 19 và Vite.<br>- tìm hiểu npm run build.<br>- xác định gói dist.<br>- xem xét cấu hình production. | 30/11/2026 | 30/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
+| 3 | - Rà soát lưu trữ trên S3 private.<br>- xác định tài nguyên tĩnh.<br>- tìm hiểu Block Public Access.<br>- xem xét quyền origin của CloudFront OAC. | 01/12/2026 | 01/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
+| 4 | - Tìm hiểu phân phối qua CloudFront HTTPS.<br>- xem xét chuyển hướng HTTP sang HTTPS.<br>- rà soát yêu cầu secure context của webcam.<br>- xác định điều kiện truy cập demo. | 02/12/2026 | 02/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
+| 5 | - Rà soát Dashboard và Cloud Sync.<br>- phân tích GET /events.<br>- tìm hiểu bộ lọc Event History và xuất CSV/JSON.<br>- xem xét trạng thái lỗi và không có dữ liệu. | 03/12/2026 | 03/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
+| 6 | - Rà soát xu hướng theo tuần và phân bố vi phạm.<br>- tìm hiểu biểu đồ rủi ro theo giờ.<br>- đối chiếu luồng dữ liệu frontend và backend.<br>- tổng hợp hướng dẫn hosting trong Workshop. | 04/12/2026 | 04/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
 
-### Kết quả dự kiến tuần 9:
+### Kết quả tuần 9:
 
-* Luồng đăng nhập Cognito và JWT được cấu hình và kiểm thử theo phạm vi được phép.
-* Dashboard có phương án truy vấn và hiển thị lịch sử sự kiện.
-* Frontend được phân phối qua S3 private và CloudFront OAC.
-* Quyền IAM và giám sát CloudWatch được rà soát.
-* Kết quả thực tế được ghi nhận sau kiểm thử.
+* Workshop của nhóm mô tả lưu trữ React trên S3 và phân phối HTTPS qua CloudFront OAC.
+* Nhóm đã cung cấp địa chỉ demo chung và mô tả các chức năng Dashboard, Event History và Analytics.
+* Tôi tổng hợp quy trình hosting và telemetry trong báo cáo song ngữ.

@@ -19,7 +19,7 @@ The learning resources, internship procedures, and reporting criteria are useful
 
 **3. Relevance to My Academic Major**
 
-As an Artificial Intelligence student at FPT University, I recognize the practical role of cloud computing in bringing AI applications into real-world environments. The Driver Drowsiness & Distraction Detection project enabled me to integrate computer vision with AWS serverless architecture, covering edge processing, event storage, authentication, and a dashboard. This broadened my understanding of the entire technology product lifecycle.
+As an Artificial Intelligence student at FPT University, I recognize the practical role of cloud computing in bringing AI applications into real-world environments. Working with the group on Driver Drowsiness & Distraction Detection helped me understand how local computer vision, FastAPI, event synchronization, AWS serverless services and a React dashboard fit together. This broadened my understanding of the entire technology product lifecycle.
 
 **4. Learning and Skill Development Opportunities**
 
@@ -27,7 +27,7 @@ The program provides opportunities to explore the AWS ecosystem, practice archit
 
 **5. Culture and Team Spirit**
 
-I believe knowledge sharing is an important part of the FCAJ community. Collaborating on technical blog articles allows team members to explore different topics and support one another while consolidating their knowledge. I would welcome more cross-team discussions so interns can learn from each other's approaches to solving technical problems.
+I believe knowledge sharing is an important part of the FCAJ community. Collaborating on project documentation and technical blog articles allows team members to explore different topics and support one another while consolidating their knowledge. I would welcome more cross-team discussions so interns can learn from each other's approaches to solving technical problems.
 
 **6. Internship Policies and Learning Conditions**
 
@@ -37,7 +37,7 @@ I appreciate the program's learning roadmap, technical resources, and internship
 
 **What was the most satisfying aspect of the internship?**
 
-The most valuable aspect for me was the opportunity to move from theoretical knowledge to building a system that combines AI and AWS Cloud. Through my personal project, I gained a clearer understanding that the value of an AI application depends not only on its detection algorithm but also on integration, security, storage, and the delivery of useful information to users.
+The most valuable aspect for me was the opportunity to move from theoretical knowledge to building a system that combines AI and AWS Cloud. Through our group project, I gained a clearer understanding that the value of an AI application depends not only on its detection algorithm but also on integration, security, storage, and the delivery of useful information to users.
 
 **What should the program improve for future interns?**
 

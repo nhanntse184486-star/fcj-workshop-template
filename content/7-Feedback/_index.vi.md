@@ -19,7 +19,7 @@ Tài liệu hướng dẫn, quy trình thực tập và các tiêu chí báo cá
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**
 
-Là sinh viên chuyên ngành Trí tuệ nhân tạo tại Đại học FPT, tôi nhận thấy kiến thức Cloud Computing có vai trò thiết thực trong việc đưa các ứng dụng AI vào môi trường sử dụng thực tế. Dự án Driver Drowsiness & Distraction Detection giúp tôi kết hợp Computer Vision với kiến trúc AWS serverless, từ xử lý tại Edge đến lưu trữ sự kiện, xác thực và dashboard. Qua đó, tôi có cái nhìn rộng hơn về toàn bộ vòng đời của một sản phẩm công nghệ.
+Là sinh viên chuyên ngành Trí tuệ nhân tạo tại Đại học FPT, tôi nhận thấy kiến thức Cloud Computing có vai trò thiết thực trong việc đưa các ứng dụng AI vào môi trường sử dụng thực tế. Việc tham gia dự án nhóm Driver Drowsiness & Distraction Detection giúp tôi hiểu cách Computer Vision tại Edge, FastAPI, đồng bộ sự kiện, các dịch vụ AWS serverless và dashboard React phối hợp với nhau. Qua đó, tôi có cái nhìn rộng hơn về toàn bộ vòng đời của một sản phẩm công nghệ.
 
 **4. Cơ hội học hỏi và phát triển kỹ năng**
 
@@ -27,7 +27,7 @@ Chương trình tạo cơ hội để tôi tìm hiểu hệ sinh thái AWS, th�
 
 **5. Văn hóa và tinh thần đồng đội**
 
-Tôi cho rằng tinh thần chia sẻ kiến thức là một yếu tố quan trọng đối với cộng đồng FCAJ. Việc thực hiện các bài blog cùng nhóm giúp các thành viên có cơ hội tiếp cận nhiều chủ đề và hỗ trợ nhau trong quá trình tổng hợp kiến thức. Tôi mong có thêm những hoạt động trao đổi giữa các nhóm để thực tập sinh học hỏi cách tiếp cận và giải quyết bài toán của nhau.
+Tôi cho rằng tinh thần chia sẻ kiến thức là một yếu tố quan trọng đối với cộng đồng FCAJ. Việc xây dựng tài liệu dự án và các bài blog cùng nhóm giúp các thành viên có cơ hội tiếp cận nhiều chủ đề và hỗ trợ nhau trong quá trình tổng hợp kiến thức. Tôi mong có thêm những hoạt động trao đổi giữa các nhóm để thực tập sinh học hỏi cách tiếp cận và giải quyết bài toán của nhau.
 
 **6. Chính sách và điều kiện học tập dành cho thực tập sinh**
 
@@ -37,7 +37,7 @@ Tôi đánh giá cao việc chương trình cung cấp lộ trình học tập, 
 
 **Điều hài lòng nhất trong thời gian thực tập?**
 
-Điều tôi đánh giá cao nhất là cơ hội chuyển từ kiến thức lý thuyết sang xây dựng một hệ thống kết hợp AI và AWS Cloud. Thông qua dự án cá nhân, tôi hiểu rõ hơn rằng giá trị của một ứng dụng AI không chỉ nằm ở thuật toán nhận diện, mà còn ở khả năng tích hợp, bảo mật, lưu trữ và cung cấp thông tin cho người sử dụng.
+Điều tôi đánh giá cao nhất là cơ hội chuyển từ kiến thức lý thuyết sang xây dựng một hệ thống kết hợp AI và AWS Cloud. Thông qua dự án nhóm, tôi hiểu rõ hơn rằng giá trị của một ứng dụng AI không chỉ nằm ở thuật toán nhận diện, mà còn ở khả năng tích hợp, bảo mật, lưu trữ và cung cấp thông tin cho người sử dụng.
 
 **Chương trình nên cải thiện điều gì cho các thực tập sinh sau?**
 
