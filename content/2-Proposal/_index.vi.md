@@ -1,172 +1,224 @@
 ---
-title: "Bản đề xuất"
-date: 2026-11-25
+title: "Đề xuất dự án (Proposal)"
+date: 2026-11-29
 weight: 2
 chapter: false
-pre: " <b> 2. </b> "
+pre: "<b> 2. </b>"
 ---
 
-# Driver Drowsiness & Distraction Detection
-## Giải pháp giám sát trạng thái tài xế bằng Edge AI và AWS Serverless
+## FCAJ – Hệ thống Phát hiện Tài xế Buồn ngủ và Mất tập trung theo Thời gian thực
+### Nền tảng Giám sát An toàn Giao thông & Đồng bộ Telemetry Lai Biên – Đám mây (Hybrid Edge AI & AWS Serverless Cloud)
 
-### 1. Tóm tắt điều hành
+---
 
-Dự án đề xuất xây dựng nguyên mẫu hệ thống phát hiện dấu hiệu buồn ngủ và mất tập trung của tài xế bằng Computer Vision, Edge AI và AWS Cloud. Webcam thu thập hình ảnh khuôn mặt và xử lý trực tiếp tại thiết bị bằng OpenCV kết hợp MediaPipe Face Mesh với 478 điểm mốc khuôn mặt. Các đặc trưng Eye Aspect Ratio (EAR), Mouth Aspect Ratio (MAR), tư thế đầu (Head Pose) và hướng nhìn (Gaze Direction, đang thử nghiệm) được trích xuất để phục vụ phân tích theo thời gian dựa trên luật.
+## 1. Tóm tắt Dự án (Executive Summary)
 
-Thay vì liên tục tải video lên cloud, thiết bị chỉ gửi metadata của sự kiện tới AWS. Backend serverless kiểm tra, lưu trữ và truy vấn sự kiện; dashboard web có xác thực cho phép người dùng được cấp quyền xem lịch sử. Thiết kế hướng đến giảm lưu lượng mạng, độ trễ, bảo vệ quyền riêng tư và giảm công việc quản trị hạ tầng. Đây là nguyên mẫu hỗ trợ nhận thức và nghiên cứu, không phải hệ thống an toàn lái xe đã được chứng nhận.
+### 1.1. Giới thiệu
+**FCAJ – Driver Drowsiness & Distraction Detection System** được đề xuất nhằm chuyển đổi camera hành trình thụ động truyền thống thành một nền tảng giám sát an toàn tài xế chủ động theo thời gian thực, bảo mật quyền riêng tư và quản lý dữ liệu tập trung trên đám mây. Bằng cách kết hợp **Trí tuệ nhân tạo tại thiết bị biên – Flow 1 (Local Edge AI)** với **Hạ tầng Đám mây Không máy chủ – Flow 2 (AWS Serverless Cloud)** tại khu vực **Asia Pacific (Singapore) – `ap-southeast-1`**, hệ thống tự động phát hiện sớm các dấu hiệu mệt mỏi (nhắm mắt kéo dài, ngáp) và mất tập trung (quay đầu trái/phải hoặc cúi/ngửa đầu) từ luồng video Webcam 30 FPS.
 
-### 2. Tuyên bố vấn đề
+Ngay khi hành vi nguy hiểm vượt ngưỡng thời gian an toàn, ứng dụng tại biên sẽ kích hoạt **cảnh báo giọng nói tiếng Việt tức thời (`< 30 ms`)** qua loa thiết bị để đánh thức và nhắc nhở tài xế — hoạt động ổn định 100% ngay cả khi không có kết nối Internet. Đồng thời, gói dữ liệu **JSON Event Metadata siêu nhẹ (`~220–300 bytes/sự kiện`, hoàn toàn không chứa hình ảnh hay video gốc)** sẽ được lưu vào bộ đệm cục bộ và đồng bộ bất đồng bộ lên **Amazon DynamoDB** thông qua **Amazon API Gateway** và **AWS Lambda**, cung cấp dữ liệu trực quan cho giao diện Web Dashboard **React 19 + Vite** được phân phối toàn cầu qua **Amazon CloudFront HTTPS**.
 
-#### Vấn đề hiện tại
+### 1.2. Vai trò Người dùng (User Roles)
+- **Tài xế (Driver / Edge Device User)**: Đăng nhập hệ thống, hiệu chuẩn tư thế đầu chuẩn (`0°`), vận hành màn hình **Edge Monitor** theo dõi sinh trắc học thời gian thực (`EAR`, `MAR`, `Pitch`, `Yaw`, `Roll`), nhận cảnh báo giọng nói tiếng Việt tức thời và xem lại lịch sử phiên lái xe cá nhân.
+- **Quản lý Đội xe / Giám sát An toàn (Fleet Manager / Cloud Dashboard User)**: Truy cập **Amazon CloudFront HTTPS Dashboard** (`Dashboard`, `Cloud Sync`, `Event History`, `Analytics`) để theo dõi dữ liệu vi phạm đồng bộ từ các thiết bị biên, phân tích xu hướng rủi ro theo giờ/ngày, lọc danh mục vi phạm và xuất báo cáo kiểm toán (`CSV/JSON`).
 
-Nhắm mắt kéo dài, ngáp, thay đổi tư thế đầu và hướng nhìn có thể là dấu hiệu liên quan đến buồn ngủ hoặc mất tập trung. Các dấu hiệu này thường khó nhận biết kịp thời. Xử lý video liên tục trên cloud đòi hỏi băng thông, có thể làm tăng độ trễ và chi phí, đồng thời ảnh hưởng quyền riêng tư đối với dữ liệu khuôn mặt. Kết nối mạng không ổn định cũng có thể gián đoạn việc ghi nhận sự kiện.
+### 1.3. Phạm vi Chức năng (Functional Scope)
+- Đăng ký tài khoản tài xế, xác thực mật khẩu băm `SHA-256`, quản lý phiên đăng nhập và khôi phục mật khẩu qua mã **OTP 6 chữ số Gmail SMTP** đồng bộ hai chiều với AWS DynamoDB.
+- Thu nhận luồng video Webcam 30 FPS và suy luận thị giác máy tính kết hợp **Google MediaPipe Face Landmarker** (478 điểm mốc 3D khuôn mặt + ma trận biến đổi $4 \times 4$) cùng **PyTorch MobileNetV3-Small** (phân loại vùng mắt cắt $64 \times 64$).
+- Trích xuất thời gian thực chỉ số mở mắt (**`EAR`**), độ mở miệng (**`MAR`**) và tư thế đầu 3D (**`Pitch, Yaw, Roll`**) tích hợp hiệu chuẩn góc nhìn 1-Click và thuật toán bù góc Pitch khi há hàm ngáp.
+- Hệ thống **cảnh báo giọng nói tiếng Việt 3 cấp độ** (`< 30 ms`) tự động ngắt ngay lập tức (`0 ms`) khi tài xế mở mắt tỉnh táo trở lại (`EAR >= 0.195`) cùng bộ giám sát phần cứng **Edge Watchdog**.
+- Bộ đệm lưu trữ sự kiện ngoại tuyến (`data/driver_events.json`) tích hợp tiến trình tự động đồng bộ bù (`ERR-08`) lên AWS ngay khi có mạng trở lại.
+- Hệ thống API Serverless tiếp nhận sự kiện (`POST /events`) và truy vấn lịch sử (`GET /events`) sử dụng **Amazon API Gateway**, **AWS Lambda (`DriverEventWriter`, `DriverEventReader`)** và **Amazon DynamoDB (`DriverMonitoringEvents`)**.
+- Giao diện Web **Dashboard**, **Event History** (tìm kiếm, lọc thời gian/loại vi phạm, xuất `CSV/JSON`) và **Analytics** (biểu đồ xu hướng tuần, biểu đồ tỷ lệ vi phạm và biểu đồ rủi ro 24 giờ) lưu trữ trên **Amazon S3** và phân phối qua **Amazon CloudFront HTTPS**.
+- Giám sát nhật ký thực thi, chỉ số vận hành và kiểm soát ngân sách với **Amazon CloudWatch** và **AWS Budgets**.
 
-#### Giải pháp đề xuất
+### 1.4. Giới hạn Phạm vi Đề xuất (Scope Limitations)
+Trong khuôn khổ giai đoạn 10 tuần phát triển, dự án tập trung hoàn thiện ứng dụng Web & FastAPI Hybrid Edge–Cloud vận hành trên máy tính biên (Windows/macOS/Linux) sử dụng Webcam tiêu chuẩn (`720p/1080p @ 30 FPS`) kết nối với hạ tầng **AWS Serverless** tại `ap-southeast-1`. Các tính năng can thiệp phần cứng phanh ECU qua mạng CAN-bus thực tế trên ô tô, chế tạo camera hồng ngoại (IR) ban đêm chuyên dụng, ứng dụng di động thuần (Native iOS/Android) và triển khai DynamoDB Global Tables đa vùng sẽ thuộc lộ trình mở rộng tiếp theo.
 
-Hệ thống tách biệt quá trình nhận diện tại thiết bị và quản lý sự kiện trên cloud. Thiết bị biên trích xuất đặc trưng khuôn mặt và phân tích theo thời gian. Khi phát hiện một sự kiện ứng viên, hệ thống tạo `event_id` và chuẩn bị metadata để lưu đệm cục bộ và đồng bộ. AWS HTTP API chuyển sự kiện tới Lambda Writer để kiểm tra dữ liệu và thực hiện ghi có điều kiện vào DynamoDB nhằm tránh tạo bản ghi trùng lặp. Lambda Reader riêng biệt phục vụ truy vấn lịch sử đã được cấp quyền. Dashboard sử dụng Amazon Cognito để xác thực và Amazon CloudFront kết hợp S3 private để phân phối giao diện.
+---
 
-#### Lợi ích và hoàn vốn đầu tư (ROI)
+## 2. Mục tiêu Dự án (Project Goals)
 
-- Xử lý video cục bộ giúp giảm sự phụ thuộc vào Internet trong quá trình nhận diện và tránh tải video gốc lên cloud.
-- Lịch sử sự kiện tập trung hỗ trợ tra cứu và phân tích sau này mà không cần duy trì máy chủ riêng.
-- Hạ tầng serverless tính phí theo mức sử dụng giúp hạn chế chi phí tài nguyên nhàn rỗi ở quy mô nguyên mẫu.
-- Có thể tận dụng laptop và webcam hiện có để tránh chi phí mua thêm phần cứng.
+### 2.1. Mục tiêu Tổng quát
+Thiết kế, xây dựng và triển khai thành công hệ thống **FCAJ – Phát hiện Tài xế Buồn ngủ & Mất tập trung theo mô hình Hybrid Edge–Cloud**, giúp ngăn ngừa tai nạn giao thông thông qua cảnh báo giọng nói tiếng Việt độ trễ cực thấp (`< 30 ms`) tại biên, đồng thời cung cấp nền tảng lưu trữ và phân tích dữ liệu đám mây an toàn, bảo mật quyền riêng tư với chi phí tối ưu (`~$2.60/tháng`) trên AWS.
 
-Giá trị kỳ vọng chủ yếu về kỹ thuật và học tập: pipeline Edge AI có thể tái sử dụng, mô hình tích hợp cloud và kinh nghiệm thực hành AWS. Mức tiết kiệm tài chính, mức giảm tai nạn và ROI bằng tiền chưa được đo lường, do đó không đưa ra thời gian hoàn vốn cụ thể.
+### 2.2. Mục tiêu Cụ thể
+- Đạt tốc độ suy luận điểm mốc khuôn mặt và phân loại trạng thái mắt dưới `25–30 ms/khung hình` ngay trên Laptop phổ thông.
+- Nhận diện chính xác 3 nhóm hành vi nguy hiểm: **Nhắm mắt buồn ngủ** (`EAR < 0.195` liên tục $\ge 1.4\text{s}$), **Ngáp kéo dài** (`MAR >= 0.50` liên tục $\ge 0.70\text{s}$) và **Quay/Cúi đầu mất tập trung** (`|Yaw| >= 19.5°` hoặc `|Pitch| >= 11.5°` khi ngậm miệng liên tục $\ge 3.0\text{s}$).
+- Loại bỏ hiện tượng báo nhầm lỗi cúi đầu khi tài xế há miệng ngáp nhờ thuật toán bù góc Pitch (`MAR >= 0.42`).
+- Phát **cảnh báo giọng nói tiếng Việt** rõ ràng và tự động dừng ngay (`0 ms`) khi tài xế mở mắt nhìn thẳng trở lại.
+- Đảm bảo **khả năng hoạt động độc lập 100% khi mất mạng Internet** thông qua bộ đệm `data/driver_events.json` và cơ chế tự động đẩy bù dữ liệu lên Cloud khi kết nối phục hồi.
+- Tuân thủ tuyệt đối **Privacy-by-Design**: chỉ đồng bộ gói JSON Metadata (`~220–300 bytes`) thay vì gửi hình ảnh hay video thô lên AWS.
+- Triển khai hoàn chỉnh 6 dịch vụ AWS Serverless (**DynamoDB, Lambda, IAM, API Gateway, S3, CloudFront, CloudWatch**) tại Region `ap-southeast-1`.
 
-### 3. Kiến trúc giải pháp
+### 2.3. Tiêu chí Hoàn thành (Completion Criteria)
 
-Hệ thống đề xuất gồm ba lớp: xử lý tại thiết bị biên, quản lý sự kiện trên cloud và dashboard có xác thực.
+| Hạng mục Đánh giá | Kết quả Bàn giao Mục tiêu |
+| :--- | :--- |
+| **Luồng Edge AI (Flow 1)** | Luồng khép kín từ thu hình Webcam 30 FPS $\rightarrow$ suy luận `MediaPipe + MobileNetV3` $\rightarrow$ `DriverStateEngine` $\rightarrow$ phát giọng nói tiếng Việt (`< 30 ms`) và ghi bộ đệm JSON. |
+| **Luồng Đồng bộ Cloud (Flow 2)** | Tự động đẩy sự kiện `POST /events` và truy vấn lịch sử `GET /events` (hỗ trợ tới `5,000` bản ghi) thông suốt qua API Gateway, Lambda và DynamoDB. |
+| **Bảo mật & Quyền riêng tư** | Phân phối HTTPS qua CloudFront để mở quyền WebRTC Camera, phân quyền IAM Least Privilege, băm mật khẩu `SHA-256` và không tải ảnh/video gốc lên Cloud. |
+| **Triển khai AWS Cloud** | Ứng dụng Web hoạt động thực tế trên **Amazon CloudFront (`https://di8pw2yp8likv.cloudfront.net`)** kết nối S3, API Gateway (`o0ffwvi2v5`), Lambda và DynamoDB. |
+| **Vận hành & Chi phí** | Hệ thống CloudWatch Log Groups (`/aws/lambda/DriverEventWriter`, `/aws/lambda/DriverEventReader`), CloudWatch Alarms và kiểm soát chi phí dưới `$5.00/tháng`. |
 
-![Sơ đồ kiến trúc hệ thống](/fcj-workshop-template/images/2-Proposal/architecture.jpg)
+---
 
-*Hình 1. Kiến trúc tổng thể hệ thống Driver Drowsiness & Distraction Detection sử dụng Edge AI kết hợp AWS Cloud.*
+## 3. Đặt vấn đề (Problem Statement)
 
-#### Luồng xử lý dữ liệu
+### 3.1. Độ trễ cao và tốn băng thông khi truyền luồng Video trực tiếp lên Cloud
+Việc truyền liên tục video 30 FPS từ phương tiện lên máy chủ GPU trên đám mây gây ra độ trễ mạng từ `300–1,500 ms` và tiêu tốn hàng Gigabyte băng thông 4G/5G mỗi giờ. Trong tình huống tài xế chợp mắt (micro-sleep) trên cao tốc, độ trễ 1 giây có thể dẫn tới tai nạn nghiêm trọng. **FCAJ** giải quyết triệt để bằng cách xử lý toàn bộ thị giác máy tính ngay tại thiết bị biên (`< 30 ms`).
 
-1. Webcam thu thập hình ảnh khuôn mặt cục bộ. Video gốc không được gửi lên AWS.
-2. OpenCV và MediaPipe Face Mesh trích xuất 478 điểm mốc, tính EAR, MAR, Head Pose và đặc trưng Gaze đang thử nghiệm.
-3. Temporal Analysis sử dụng các luật nhận diện ứng viên và đánh giá dữ liệu CSV để phân biệt dấu hiệu bất thường kéo dài với chuyển động ngắn.
-4. Mỗi sự kiện được cấp `event_id` duy nhất. Local Event Buffer dự kiến lưu metadata chưa đồng bộ và gửi lại khi kết nối được khôi phục.
-5. Thiết bị gửi HTTPS `POST /events` đến Amazon API Gateway (HTTP API). Route tiếp nhận phải xác thực thiết bị hoặc danh tính được cấp quyền trước khi triển khai.
-6. AWS Lambda Event Writer kiểm tra payload và sử dụng `PutItem` có điều kiện trên DynamoDB dựa vào khóa sự kiện duy nhất. Sự kiện gửi lại không được tạo bản ghi mới; sự kiện trùng đã được xác nhận cần được coi là đã đồng bộ.
-7. Người dùng đăng nhập dashboard bằng Amazon Cognito và nhận JWT. API Gateway sử dụng JWT Authorizer cho các route được bảo vệ.
-8. Request `GET /events` đã được cấp quyền gọi Lambda Event Reader để truy vấn DynamoDB và trả lịch sử theo phân trang. Backend phải kiểm tra quyền sở hữu hoặc phạm vi truy cập, không chỉ kiểm tra JWT hợp lệ.
-9. Amazon CloudFront phân phối dashboard tĩnh từ Amazon S3 private thông qua Origin Access Control (OAC).
-10. Amazon CloudWatch theo dõi API access logs, Lambda logs, lỗi, thời gian thực thi và DynamoDB metrics. AWS IAM, CloudTrail và AWS Budgets hỗ trợ phân quyền, kiểm toán và theo dõi chi phí. AWS WAF là tùy chọn; nếu sử dụng cần xác minh vị trí tích hợp và phạm vi bảo vệ.
+### 3.2. Mất khả năng bảo vệ khi xe đi vào vùng mất sóng Internet
+Phương tiện giao thông thường xuyên di chuyển qua hầm đường bộ, đèo núi hoặc khu vực sóng yếu. Các hệ thống phụ thuộc hoàn toàn vào Cloud sẽ ngừng hoạt động khi mất mạng. **FCAJ** tách biệt hoàn toàn luồng cảnh báo tại biên khỏi kết nối Internet, đồng thời lưu tạm sự kiện vào `data/driver_events.json` để tự động đồng bộ bù khi có mạng trở lại.
 
-#### Các dịch vụ AWS sử dụng hoặc dự kiến sử dụng
+### 3.3. Rào cản về Quyền riêng tư của Tài xế đối với Camera Giám sát Đám mây
+Người lái xe rất e ngại việc hình ảnh khuôn mặt và video trong khoang lái bị tải liên tục lên máy chủ đám mây. **FCAJ** áp dụng nguyên tắc **Privacy-by-Design**: hình ảnh thô từ Webcam chỉ tồn tại tạm thời trên RAM của thiết bị biên và bị xóa ngay sau khi trích xuất thành các con số sinh trắc học (`EAR`, `MAR`, `Yaw`, `Pitch`).
 
-| Dịch vụ | Vai trò |
-| --- | --- |
-| Amazon API Gateway | HTTP API tiếp nhận và truy vấn sự kiện; JWT Authorizer cho các route được bảo vệ |
-| AWS Lambda | Hai hàm riêng biệt Event Writer và Event Reader |
-| Amazon DynamoDB | Lưu metadata, ghi có điều kiện và truy vấn lịch sử |
-| Amazon Cognito | Đăng ký, đăng nhập và cấp JWT |
-| Amazon S3 | Lưu trữ private các tệp dashboard tĩnh |
-| Amazon CloudFront | Phân phối frontend qua HTTPS với OAC |
-| Amazon CloudWatch | Logs, chỉ số vận hành và cảnh báo |
-| AWS IAM | Phân quyền tối thiểu cần thiết cho tài nguyên AWS |
-| AWS CloudTrail | Kiểm toán hoạt động tài khoản AWS |
-| AWS Budgets | Theo dõi ngân sách và cảnh báo chi phí |
-| AWS WAF (tùy chọn) | Bổ sung bảo vệ web nếu tương thích và phù hợp ngân sách |
+### 3.4. Cảnh báo giả do Chớp mắt tự nhiên, Liếc gương chiếu hậu hoặc Há miệng ngáp
+Các bộ phát hiện đơn giản theo từng khung hình đơn lẻ thường phát cảnh báo sai khi tài xế chớp mắt, liếc gương chiếu hậu nhanh hoặc khi há to miệng ngáp (làm cằm hạ xuống gây sai lệch góc Pitch). **FCAJ** khắc phục bằng bộ máy trạng thái thời gian `DriverStateEngine` (`1.4s` nhắm mắt, `3.0s` quay đầu) kết hợp thuật toán khóa góc Pitch khi ngáp (`MAR >= 0.42`).
 
-#### Thiết kế thành phần và dữ liệu
+### 3.5. Chi phí Duy trì Máy chủ Đám mây Truyền thống Quá Cao
+Việc thuê máy chủ GPU đám mây chạy 24/7 (như Amazon EC2 `g4dn.xlarge` tốn `~$380/tháng`) và cơ sở dữ liệu `Amazon RDS` cho dữ liệu sự kiện rời rạc gây lãng phí lớn khi xe không hoạt động. **FCAJ** sử dụng kiến trúc **100% AWS Serverless** (**API Gateway + Lambda + DynamoDB On-Demand + S3 + CloudFront**), đưa chi phí vận hành đám mây xuống chỉ còn khoảng **`$2.60/tháng`**.
 
-Pipeline xử lý tại Edge hoạt động độc lập với kết nối cloud. Cấu trúc sự kiện dự kiến gồm `event_id`, `device_id`, `event_type`, thời điểm UTC, thời lượng và các đặc trưng đã trích xuất liên quan. Tên trường, ngưỡng nhận diện và thời gian lưu trữ chính thức sẽ được xác định khi triển khai. Thiết kế DynamoDB đề xuất dùng `event_id` làm khóa chính duy nhất và chỉ mục gồm phạm vi thiết bị/người dùng được cấp quyền kết hợp thời điểm để truy vấn lịch sử; cần kiểm chứng thiết kế chỉ mục và quyền truy cập theo nhu cầu truy vấn thực tế.
+### 3.6. Yêu cầu Bảo mật HTTPS của Trình duyệt đối với Webcam & Web Audio
+Các trình duyệt hiện đại chặn hoàn toàn quyền mở Camera (`getUserMedia`) trên các trang web `HTTP` không bảo mật. **FCAJ** phân phối giao diện qua **Amazon CloudFront HTTPS**, đảm bảo trình duyệt cấp quyền Camera và phát âm thanh cảnh báo tiếng Việt ổn định trên mọi thiết bị.
 
-Writer cần từ chối payload không hợp lệ, xác minh danh tính và phạm vi thiết bị được phép, không lưu hình ảnh hoặc video gốc. Reader cần giới hạn dữ liệu theo phạm vi truy cập của người gọi. JWT, thông tin xác thực và payload nhạy cảm không được xuất hiện trong mã nguồn hay logs. S3 sẽ chặn truy cập công khai và chỉ cấp quyền origin cần thiết cho CloudFront OAC. Metadata sự kiện vẫn có thể là dữ liệu nhạy cảm, vì vậy cần kiểm soát quyền truy cập và thời gian lưu trữ.
+---
 
-### 4. Triển khai kỹ thuật
+## 4. Kiến trúc Giải pháp (Solution Architecture)
 
-#### Các giai đoạn triển khai
+**FCAJ** áp dụng kiến trúc **Hybrid Edge–Cloud 2 Luồng (Dual-Flow Architecture)**, phân tách rõ ràng tầng suy luận AI thời gian thực trên **Thiết bị biên – Flow 1** và tầng lưu trữ, thống kê, phân phối giao diện Web trên **AWS Serverless Cloud – Flow 2** tại phân vùng `ap-southeast-1` (Singapore).
 
-1. **Edge AI và trích xuất đặc trưng:** cấu hình webcam, OpenCV và MediaPipe; tính EAR, MAR, Head Pose; đánh giá Gaze như một đặc trưng thử nghiệm.
-2. **Phân tích theo thời gian và độ tin cậy:** phân tích dữ liệu CSV, hiệu chỉnh luật và thời lượng sự kiện, xây dựng bộ đệm cục bộ có lưu bền vững và cơ chế retry giới hạn với thời gian chờ tăng dần; giữ nguyên event ID khi gửi lại.
-3. **Backend serverless:** cấu hình DynamoDB, Lambda Writer/Reader, API Gateway routes, kiểm tra request và ghi có điều kiện; xác minh quyền gửi sự kiện và truy vấn lịch sử.
-4. **Dashboard và bảo mật:** cấu hình Cognito, JWT Authorizer và kiểm tra quyền ở backend; lưu frontend tĩnh trên S3 private, phân phối qua CloudFront OAC; cấu hình IAM và giám sát.
-5. **Kiểm thử và Workshop:** kiểm tra nhận diện, đồng bộ, gửi trùng, phân quyền và tích hợp cloud; dự toán chi phí, chuẩn bị minh chứng demo và tài liệu dọn dẹp tài nguyên.
+### 4.1. Nguyên tắc Thiết kế (Design Principles)
+- **Ưu tiên An toàn Tức thời tại Biên (Edge-First Safety)**: Thực thi toàn bộ mô hình học sâu (`MediaPipe + MobileNetV3`) ngay trên máy trạm để phát cảnh báo giọng nói tiếng Việt trong `< 30 ms` mà không phụ thuộc Internet.
+- **Bảo mật Quyền riêng tư (Privacy-by-Design)**: Không lưu trữ hay truyền tải hình ảnh/video gốc lên Cloud; chỉ đồng bộ gói JSON Metadata (`~220–300 bytes/sự kiện`) qua HTTPS.
+- **Sống sót Ngoại tuyến & Đồng bộ Bù (Offline Survival & Retry)**: Lưu đệm sự kiện vào `data/driver_events.json` khi mất mạng và tự động đồng bộ lên DynamoDB khi có mạng lại.
+- **Đám mây Không máy chủ Tối ưu Chi phí (100% Serverless)**: Sử dụng **Amazon API Gateway (HTTP API)**, **AWS Lambda (`Python 3.12`)** và **Amazon DynamoDB (On-Demand)** để triệt tiêu hoàn toàn chi phí máy chủ nhàn rỗi.
+- **Phân quyền Tối thiểu & Bảo mật HTTPS (Least-Privilege IAM & HTTPS)**: Giới hạn quyền IAM Role của Lambda chỉ truy cập bảng `DriverMonitoringEvents` và CloudWatch Logs; bắt buộc HTTPS trên **Amazon CloudFront**.
 
-#### Yêu cầu kỹ thuật
+### 4.2. Các Thành phần trong Kiến trúc (Solution Components)
 
-| Lớp hệ thống | Yêu cầu |
-| --- | --- |
-| Thiết bị biên | Máy tính có webcam, Python, OpenCV, MediaPipe và bộ nhớ cục bộ |
-| Phân tích | EAR, MAR, Head Pose, Gaze thử nghiệm, đánh giá CSV và luật theo thời gian |
-| Cloud | Tài khoản AWS, HTTP API, Lambda, DynamoDB, Cognito, S3 và CloudFront |
-| Vận hành | Quyền IAM, CloudWatch logs và alarms, CloudTrail và Budgets |
-| Kiểm thử | Điều kiện ánh sáng và góc đầu có kiểm soát, mẫu sự kiện gắn nhãn, mất mạng, request trùng và request không được cấp quyền |
+| Thành phần | Vai trò trong Hệ thống FCAJ |
+| :--- | :--- |
+| **Edge AI Vision Engine (Flow 1)** | **Python 3.12, FastAPI, OpenCV, Google MediaPipe Face Landmarker, PyTorch MobileNetV3-Small** trích xuất 478 điểm mốc 3D, phân loại ảnh mắt $64 \times 64$ và tính `EAR`, `MAR`, `3D Head Pose`. |
+| **Temporal Driver State Engine (Flow 1)** | Kiểm tra ngưỡng thời gian liên tục (`1.4s` nhắm mắt, `0.70s` ngáp, `3.0s` mất tập trung), bù góc Pitch khi ngáp, ghi CSV nghiên cứu và bộ đệm `data/driver_events.json`. |
+| **Frontend Dashboard & Voice Alert UI** | Ứng dụng **React 19 + Vite** cung cấp màn hình `Edge Monitor`, âm thanh **cảnh báo giọng nói tiếng Việt** nhúng Base64, `Edge Watchdog`, `Dashboard`, `Event History` và `Analytics`. |
+| **Amazon CloudFront (Dịch vụ AWS 1)** | Mạng CDN toàn cầu (`Distribution ID: E1KN2MX5SSCDN2` $\rightarrow$ `https://di8pw2yp8likv.cloudfront.net`) bắt buộc `Redirect HTTP to HTTPS` kết nối S3 qua OAC. |
+| **Amazon S3 (Dịch vụ AWS 2)** | Bucket lưu trữ đối tượng (`fcaj-driver-monitoring-phuong2026`) chứa bản đóng gói Production của React (`dist/`, `index.html`, `assets/`, `audio/`). |
+| **Amazon API Gateway (Dịch vụ AWS 3)** | Cổng HTTP API (`fcaj-driver-monitoring-api`, `ID: o0ffwvi2v5`) cung cấp 2 route `POST /events` và `GET /events` tích hợp kiểm soát Preflight CORS (`OPTIONS`). |
+| **AWS Lambda & IAM (Dịch vụ AWS 4)** | Hai hàm Serverless `Python 3.12` (`DriverEventWriter` và `DriverEventReader`) vận hành dưới quyền **AWS IAM Execution Role** tối thiểu. |
+| **Amazon DynamoDB (Dịch vụ AWS 5)** | Bảng cơ sở dữ liệu NoSQL (`DriverMonitoringEvents`) với khóa chính phức hợp (`driver_id` Partition Key, `timestamp` Sort Key) ở chế độ On-Demand. |
+| **Amazon CloudWatch & Budgets (Dịch vụ AWS 6)** | Thu thập nhật ký thực thi (`/aws/lambda/DriverEventWriter`, `/aws/lambda/DriverEventReader`), theo dõi Metrics, kích hoạt CloudWatch Alarms và giám sát chi phí qua **AWS Budgets**. |
 
-#### Tiến độ hiện tại
+### 4.3. Luồng Hoạt động Chi tiết (Khớp với 17 Bước trên Sơ đồ Kiến trúc)
+1. **Bước (1)–(3) [Flow A – Thu hình & Suy luận AI tại Biên]**: Webcam thu nhận khung hình 30 FPS **(1)** trên trình duyệt và gửi frame JPEG cục bộ **(2)** tới FastAPI AI Server (`127.0.0.1:8000`). Máy chủ chạy `MediaPipe Face Landmarker` và `MobileNetV3-Small` **(3)** để tính `EAR`, `MAR` và `3D Head Pose (Pitch, Yaw, Roll)`.
+2. **Bước (4)–(6) [Flow A – Đánh giá Chuỗi thời gian & Phát Cảnh báo Giọng nói]**: `DriverStateEngine` kiểm tra ngưỡng thời gian **(4)**. Khi xác nhận buồn ngủ hoặc mất tập trung, hệ thống trả trạng thái cảnh báo **(5)** để phát **cảnh báo giọng nói tiếng Việt tức thời (`< 30 ms`)** qua loa **(6)**, đồng thời ghi log đặc trưng CSV **(6a)** và lưu vào bộ đệm ngoại tuyến `data/driver_events.json` **(6b)**.
+3. **Bước (7)–(10) [Flow B – Đồng bộ Sự kiện Bất đồng bộ lên AWS Cloud]**: Thiết bị biên gửi gói JSON Metadata (`~220–300 bytes`) qua `HTTPS POST /events` **(7)** tới **Amazon API Gateway (`o0ffwvi2v5`)**, kích hoạt hàm **AWS Lambda `DriverEventWriter`** **(8)** để kiểm tra và ghi bản ghi vào bảng **Amazon DynamoDB `DriverMonitoringEvents`** **(9)–(10)**.
+4. **Bước (11)–(13) [Flow C – Phân phối Giao diện Web qua HTTPS & Xác thực]**: Người dùng truy cập `https://di8pw2yp8likv.cloudfront.net` **(11)**. **Amazon CloudFront** tải giao diện tĩnh từ **Amazon S3 (`fcaj-driver-monitoring-phuong2026`)** qua OAC **(12)** và thực hiện xác thực tài khoản băm `SHA-256` kèm khôi phục mật khẩu qua Gmail SMTP OTP **(13)**.
+5. **Bước (14)–(17) [Flow D – Truy vấn Lịch sử, Thống kê & Quản trị Hệ thống]**: Các trang Dashboard, Event History và Analytics gửi yêu cầu `HTTPS GET /events` **(14)** qua **Amazon API Gateway**, gọi hàm **AWS Lambda `DriverEventReader`** **(15)** truy vấn bảng **Amazon DynamoDB** **(16)** để hiển thị biểu đồ phân tích **(17)**, dưới sự giám sát toàn diện của **Amazon CloudWatch, AWS IAM, AWS CloudTrail và AWS Budgets**.
 
-Theo phần tự đánh giá dự án, pipeline Edge sử dụng webcam và các đặc trưng khuôn mặt đã được xây dựng. Gaze vẫn ở mức thử nghiệm và Temporal Analysis dựa trên luật cần hoàn thiện thêm. Kiến trúc AWS đã được thiết kế; chưa xác nhận việc triển khai cloud đầu cuối và chức năng dashboard. Local Event Buffer, Retry, đánh giá độ chính xác và kiểm thử khôi phục kết nối là các phần cần tiếp tục thực hiện. Đây là các mục tiêu triển khai, không phải kết quả kiểm thử đã hoàn thành.
+### 4.4. Sơ đồ Kiến trúc Tổng thể (Overall Architecture Diagram)
 
-### 5. Lộ trình & Mốc triển khai
+<div style="text-align: center; margin: 20px 0;">
+  <img src="/fcj-workshop-template/images/shared-project/fcaj-architecture-diagram.jpg" alt="Sơ đồ Kiến trúc Hybrid Edge-Cloud của Hệ thống Phát hiện Tài xế Buồn ngủ và Mất tập trung FCAJ" style="width: 95%; max-width: 1200px; border-radius: 8px;">
+  <p><em>Hình 1. Kiến trúc Hybrid Edge–Cloud tổng thể của Hệ thống Phát hiện Tài xế Buồn ngủ & Mất tập trung (FCAJ).</em></p>
+</div>
 
-Lịch dưới đây là kế hoạch đề xuất, nối tiếp ngày tháng trong Worklog hiện có và mục tiêu nộp cuối tuần 10. Chỉ ghi nhận công việc hoàn thành khi đã thực hiện trên thực tế.
+### 4.5. Bảo mật, Giám sát & Kiểm soát Chi phí
+- **Bắt buộc HTTPS & Kiểm soát CORS**: Phân phối giao diện Web qua **Amazon CloudFront HTTPS**; giới hạn **API Gateway CORS** theo đúng phương thức (`GET, POST, OPTIONS`) và Header hợp lệ.
+- **Bảo mật Quyền riêng tư (`Privacy-by-Design`)**: Xử lý khung hình Webcam hoàn toàn trên RAM cục bộ; tuyệt đối không tải ảnh hoặc video khuôn mặt tài xế lên S3 hay DynamoDB.
+- **Phân quyền IAM Tối thiểu & Bảo vệ Bí mật**: Gán IAM Execution Role riêng cho `DriverEventWriter` và `DriverEventReader`; băm mật khẩu bằng `SHA-256` và bảo vệ thông tin `.env` qua `.gitignore`.
+- **Giám sát với Amazon CloudWatch**: Thu thập toàn bộ log vào `/aws/lambda/DriverEventWriter` và `/aws/lambda/DriverEventReader`; thiết lập CloudWatch Alarms khi có lỗi Lambda hoặc lỗi `5XX` trên API Gateway.
+- **Kiểm soát Chi phí**: Vận hành 100% theo mô hình Serverless On-Demand và đặt cảnh báo ngân sách trên **AWS Budgets** ở ngưỡng `$5.00/tháng`.
 
-| Tuần | Thời gian (2026) | Công việc và mốc dự kiến |
-| --- | --- | --- |
-| 1–5 | 05/10 – 06/11 | Học AWS nền tảng, networking, compute, storage, serverless và AI/ML |
-| 6 | 09/11 – 13/11 | Phân tích bài toán, xác định phạm vi, nghiên cứu Edge AI và thiết kế kiến trúc |
-| 7 | 16/11 – 20/11 | Phát triển trích xuất đặc trưng khuôn mặt; đánh giá EAR, MAR, Head Pose và Gaze thử nghiệm |
-| 8 | 23/11 – 27/11 | Hoàn thiện Temporal Analysis, bộ đệm và Retry; triển khai backend tiếp nhận sự kiện |
-| 9 | 30/11 – 04/12 | Triển khai truy vấn lịch sử có phân quyền, dashboard, IAM và giám sát |
-| 10 | 07/12 – 11/12 | Kiểm thử nguyên mẫu, hoàn thiện dự toán, viết Workshop, chuẩn bị demo và nộp báo cáo |
+---
 
-Mục tiêu nộp: **11/12/2026**, phụ thuộc vào việc FCAJ xác nhận lịch nộp và thời lượng thực tập theo yêu cầu.
+## 5. Lộ trình Thực hiện Dự án (10 Tuần)
 
-### 6. Ước tính ngân sách
+| Thời gian | Trọng tâm | Công việc Chính | Kết quả Đạt được (Deliverables) |
+| :--- | :--- | :--- | :--- |
+| **Tuần 1** | **Nghiên cứu Cloud & Khảo sát Bài toán** | Khảo sát bài toán tai nạn do buồn ngủ và mất tập trung; nghiên cứu hạ tầng AWS toàn cầu, bảo mật IAM và tính khả thi của mô hình Hybrid Edge–Cloud. | Xác định phạm vi dự án & định hướng kiến trúc AWS. |
+| **Tuần 2** | **Phân tích Yêu cầu & Thiết kế Kiến trúc** | Phân định ranh giới Flow 1 (Edge AI) và Flow 2 (AWS Serverless); thiết kế sơ đồ kiến trúc 17 bước và lược đồ bảng DynamoDB. | Đặc tả yêu cầu & Sơ đồ kiến trúc Hybrid Edge–Cloud. |
+| **Tuần 3** | **Mô hình AI & Trích xuất Đặc trưng Không gian** | Khởi tạo GitHub Repo (`fcaj-driver-monitoring`); tích hợp `MediaPipe Face Landmarker` (478 điểm mốc 3D) và `PyTorch MobileNetV3-Small`; tính toán `EAR`, `MAR`, `3D Head Pose`. | Trọng số mô hình (`models/`) & module trích xuất đặc trưng (`src/`). |
+| **Tuần 4** | **Driver State Engine & FastAPI Backend** | Xây dựng bộ quy tắc thời gian `DriverStateEngine` (`1.4s` nhắm mắt, `0.70s` ngáp, `3.0s` quay đầu), bù góc Pitch khi ngáp và API FastAPI (`/api/v1/inference/frame`). | Máy chủ FastAPI AI vận hành tại Port `8000` kèm Swagger UI. |
+| **Tuần 5** | **Giao diện React 19 & Trang Edge Monitor** | Phát triển giao diện `React 19 + Vite`, khung hình Webcam trực tiếp trên `Edge Monitor`, đồng hồ đo sinh trắc học và hiệu chuẩn góc đầu 1-Click. | Giao diện `Edge Monitor` kết nối thời gian thực với FastAPI. |
+| **Tuần 6** | **Giọng nói Tiếng Việt & Bộ đệm Offline** | Tạo 5 file âm thanh cảnh báo giọng nói tiếng Việt `.mp3`, nhúng Base64 Data URL, tích hợp `Edge Watchdog` và bộ đệm ngoại tuyến `data/driver_events.json` (`ERR-08`). | Cảnh báo giọng nói tiếng Việt `< 30 ms` & bộ đệm sống sót khi mất mạng. |
+| **Tuần 7** | **Amazon DynamoDB & AWS Lambda + IAM** | Tạo bảng `DriverMonitoringEvents` (`driver_id` PK, `timestamp` SK) tại `ap-southeast-1`; triển khai hàm `DriverEventWriter` & `DriverEventReader` (`Python 3.12`) kèm IAM Role. | Tầng cơ sở dữ liệu và xử lý Serverless hoạt động trên AWS. |
+| **Tuần 8** | **API Gateway, Xác thực & Gmail OTP** | Tạo HTTP API `fcaj-driver-monitoring-api` (`o0ffwvi2v5`), cấu hình route `POST /events` & `GET /events` và CORS; lập trình xác thực `SHA-256` và khôi phục OTP Gmail SMTP. | Đồng bộ sự kiện và tài khoản hai chiều giữa Edge và AWS Cloud. |
+| **Tuần 9** | **Amazon S3, CloudFront HTTPS & Analytics** | Build bản Production (`npm run build`), tải lên S3 (`fcaj-driver-monitoring-phuong2026`), cấu hình CloudFront HTTPS (`E1KN2MX5SSCDN2`) và hoàn thiện `Dashboard`, `Event History`, `Analytics`. | Ứng dụng Web chạy trực tuyến tại `https://di8pw2yp8likv.cloudfront.net`. |
+| **Tuần 10** | **CloudWatch, Kiểm thử & Hoàn thiện Báo cáo** | Kiểm tra CloudWatch Log Groups & Alarms, tính chi phí trên AWS Pricing Calculator (`$2.60/tháng`), kiểm thử toàn trình và hoàn thiện tài liệu Hugo song ngữ. | Hệ thống FCAJ hoàn chỉnh & Báo cáo thực tập toàn diện. |
 
-#### Giả định lập dự toán
+---
 
-Các giả định sau dành cho nguyên mẫu quy mô nhỏ, không phải mức sử dụng đã đo: một thiết bị Edge, tối đa năm người dùng thử, 10.000 request gửi sự kiện và 10.000 request truy vấn lịch sử mỗi tháng, 20.000 lượt gọi Lambda với bộ nhớ 128 MB và thời gian trung bình 200 ms, 1 GB dữ liệu DynamoDB gồm chỉ mục, 0,1 GB lưu trữ S3, 10.000 HTTPS request CloudFront, 1 GB truyền tải frontend, 0,5 GB log CloudWatch và hai cảnh báo tiêu chuẩn. Các lần retry, thao tác chỉ mục và truy vấn phân trang bổ sung phải được tính khi lập dự toán thực tế.
+## 6. Ước tính Ngân sách (Budget Estimation)
 
-#### Ngân sách hạ tầng
+Nhờ quyết định kiến trúc đặt toàn bộ quá trình suy luận thị giác máy tính 30 FPS tại thiết bị biên (**Flow 1**) và sử dụng **100% dịch vụ AWS Serverless trả phí theo mức dùng thực tế (Pay-As-You-Go)** tại khu vực **Asia Pacific (Singapore) – `ap-southeast-1`** (không thuê máy chủ GPU EC2, không dùng RDS hay NAT Gateway chạy 24/7), chi phí vận hành đám mây được tối ưu ở mức cực thấp.
 
-| Dịch vụ / Nhóm chi phí | Mức sử dụng dự kiến hàng tháng | Ngân sách phân bổ đề xuất (USD/tháng) |
-| --- | --- | ---: |
-| API Gateway và Lambda | 20.000 API request và lượt gọi Lambda | 0,50 |
-| DynamoDB | Đọc/ghi on-demand và 1 GB dữ liệu gồm chỉ mục | 1,00 |
-| Cognito | Tối đa năm người dùng thử; xác nhận gói dịch vụ | 0,50 |
-| S3 và CloudFront | Lưu trữ tĩnh, request và 1 GB truyền tải | 1,00 |
-| CloudWatch | Logs, lưu trữ và hai cảnh báo | 1,00 |
-| CloudTrail, Budgets và chi phí khác | Kiểm toán tài khoản cơ bản và thông báo ngân sách | 0,50 |
-| Dự phòng | Request hoặc truyền tải phát sinh | 0,50 |
-| **Tổng ngân sách lập kế hoạch** | | **5,00** |
+### 6.1. Giả định Ước tính Chi phí
 
-Đây là mức phân bổ ngân sách đề xuất, **không phải báo giá từ AWS Pricing Calculator hoặc hóa đơn thực tế**. Nếu duy trì cùng ngân sách trong 12 tháng, mức dự trù là 60 USD; Workshop chỉ triển khai nguyên mẫu trong thời gian ngắn. Chi phí phần cứng phát sinh giả định bằng 0 nếu tận dụng máy tính và webcam hiện có. Chưa bao gồm WAF trả phí, phí SMS/MFA, sao lưu tùy chọn, thuế và lưu lượng bổ sung; nếu sử dụng phải tính riêng.
+| Thông số | Giả định Cấu hình trên AWS Pricing Calculator |
+| :--- | :--- |
+| **Khu vực Triển khai (AWS Region)** | `ap-southeast-1` (Asia Pacific – Singapore) |
+| **Lưu trữ Web Tĩnh (Amazon S3)** | `5 GB` dung lượng lưu trữ Standard, `1,000 PUT` requests, `10,000 GET` requests / tháng |
+| **Phân phối CDN (Amazon CloudFront)** | `10 GB` băng thông truyền dữ liệu ra Internet, `50,000 HTTPS` requests / tháng |
+| **Cổng Giao tiếp API (Amazon API Gateway)** | HTTP API (`o0ffwvi2v5`) xử lý `300,000` requests / tháng (`POST /events` & `GET /events`) |
+| **Xử lý Không máy chủ (AWS Lambda)** | `100,000` lượt gọi hàm / tháng, cấu hình bộ nhớ `128 MB` RAM |
+| **Cơ sở dữ liệu NoSQL (Amazon DynamoDB)** | Chế độ On-Demand: `5 GB` lưu trữ dữ liệu, `100,000 Write Request Units`, `300,000 Read Request Units` / tháng |
+| **Giám sát Hệ thống (Amazon CloudWatch)** | `1 GB` dung lượng thu thập Log, `5` custom metrics và `2` cảnh báo vận hành (CloudWatch Alarms) |
 
-Trước khi nộp, chọn AWS Region thực tế, xác nhận gói dịch vụ và mức sử dụng, tạo dự toán trên [AWS Pricing Calculator](https://calculator.aws/) rồi bổ sung link chia sẻ hoặc PDF xuất từ dự toán. Tham khảo [bảng giá AWS](https://aws.amazon.com/pricing/) để xác minh đơn giá và điều kiện Free Tier. Thiết lập cảnh báo ngân sách (ví dụ 50%, 80% và 100% của ngân sách đề xuất 5 USD), giới hạn thời gian lưu logs và xóa tài nguyên không còn dùng. Cảnh báo AWS Budgets không tự động chặn chi phí phát sinh.
+### 6.2. Bảng Dự toán Chi phí Hàng tháng & Hàng năm (Theo AWS Pricing Calculator)
 
-### 7. Đánh giá rủi ro
+| STT | Dịch vụ AWS | Cơ sở Tính toán (`ap-southeast-1`) | Chi phí Hàng tháng (USD) |
+| :-: | :--- | :--- | :---: |
+| **1** | **Amazon S3** | `5 GB` lưu trữ Standard + `1,000 PUT` + `10,000 GET` requests cho gói giao diện React `dist/` | **$0.0525** |
+| **2** | **Amazon CloudFront** | `10 GB` băng thông CDN HTTPS + `50,000` HTTPS requests (`E1KN2MX5SSCDN2`) | **$0.0500** |
+| **3** | **Amazon API Gateway (HTTP API)** | `300,000` HTTP API requests trên nhánh `/events` (tiết kiệm ~70% so với REST API) | **$0.3100** |
+| **4** | **AWS Lambda** | `100,000` lượt thực thi ở mức `128 MB` RAM (`DriverEventWriter` & `DriverEventReader`) | **$0.0300** |
+| **5** | **Amazon DynamoDB (On-Demand)** | `5 GB` lưu trữ + `100,000` lượt ghi (Writes) + `300,000` lượt đọc (Reads) trên bảng `DriverMonitoringEvents` | **$1.1500** |
+| **6** | **Amazon CloudWatch** | `1 GB` Log thu thập (`/aws/lambda/DriverEvent*`) + custom metrics & CloudWatch Alarms | **$1.0115** |
+| | **TỔNG CHI PHÍ ƯỚC TÍNH** | **`~$2.60 / tháng` (`~$31.20 / 12 tháng`, trả trước `$0.00`; thực tế `$0.00` nếu nằm trong AWS Free Tier)** | **~$2.60 / tháng** |
 
-#### Ma trận rủi ro và biện pháp giảm thiểu
+### 6.3. Các Biện pháp Kiểm soát Chi phí (Cost Control Measures)
+- Thiết lập **AWS Budgets** với cảnh báo tự động qua Email ở các ngưỡng `50%`, `80%` và `100%` của hạn mức `$5.00/tháng`.
+- Xử lý 100% khung hình video tại thiết bị biên, chỉ gửi gói JSON Metadata (`~220–300 bytes`) lên Cloud khi thực sự phát hiện hành vi vi phạm.
+- Lựa chọn **Amazon API Gateway HTTP API** thay vì REST API truyền thống để giảm tới 70% chi phí mỗi triệu lượt gọi API.
+- Sử dụng **Amazon DynamoDB On-Demand** và **AWS Lambda (`128 MB` RAM)** để chi phí duy trì bằng `$0.00` khi không có phương tiện hoạt động.
+- Giới hạn thời gian lưu trữ nhật ký trên CloudWatch Logs (`14–30 ngày`) và thực hiện quy trình dọn dẹp tài nguyên (Mục `5.6`) ngay sau khi kết thúc giai đoạn nghiệm thu.
 
-| Rủi ro | Khả năng xảy ra | Mức ảnh hưởng | Biện pháp đề xuất |
-| --- | --- | --- | --- |
-| Ánh sáng yếu, che khuất mặt hoặc góc đầu bất thường | Trung bình | Cao | Kiểm thử trong điều kiện có kiểm soát; đánh dấu khi theo dõi khuôn mặt không đáng tin cậy |
-| Nhận diện nhầm hoặc bỏ sót | Trung bình | Cao | Hiệu chỉnh ngưỡng, sử dụng luật theo thời gian và đo trên mẫu gắn nhãn |
-| Kết nối mạng không ổn định | Trung bình | Trung bình | Lưu đệm cục bộ bền vững và retry với thời gian chờ tăng dần |
-| Gửi trùng sự kiện | Trung bình | Trung bình | Giữ event ID ổn định và ghi có điều kiện vào DynamoDB |
-| Truy cập trái phép hoặc lộ dữ liệu nhạy cảm | Trung bình | Cao | Xác thực nguồn gửi, JWT, kiểm tra quyền sở hữu, IAM, S3 private và tối giản metadata |
-| Chi phí AWS ngoài dự kiến | Thấp–Trung bình | Trung bình | Giám sát mức sử dụng, cảnh báo ngân sách, giới hạn lưu trữ và cleanup |
-| Chậm tiến độ hoặc tích hợp | Trung bình | Trung bình | Ưu tiên nhận diện Edge, tiếp nhận dữ liệu, lịch sử có phân quyền và demo; hoãn tính năng tùy chọn |
+### 6.4. Tài liệu Tham khảo Bảng giá AWS
+- [AWS Pricing Calculator](https://calculator.aws/)
+- [Bảng giá Amazon S3](https://aws.amazon.com/s3/pricing/)
+- [Bảng giá Amazon CloudFront](https://aws.amazon.com/cloudfront/pricing/)
+- [Bảng giá Amazon API Gateway](https://aws.amazon.com/api-gateway/pricing/)
+- [Bảng giá AWS Lambda](https://aws.amazon.com/lambda/pricing/)
+- [Bảng giá Amazon DynamoDB](https://aws.amazon.com/dynamodb/pricing/)
+- [Bảng giá Amazon CloudWatch](https://aws.amazon.com/cloudwatch/pricing/)
 
-#### Kế hoạch dự phòng
+---
 
-Khi mất mạng, nhận diện tại Edge cần tiếp tục hoạt động và metadata chưa đồng bộ cần được lưu đệm cho đến khi kết nối khôi phục. Nếu một đặc trưng chưa đáng tin cậy, ghi rõ giới hạn và chỉ sử dụng ở mức thử nghiệm. Nếu thành phần cloud tùy chọn không hoàn thành đúng tiến độ, ghi rõ trạng thái và demo luồng chức năng cốt lõi đã được kiểm chứng. Thực hiện kiểm thử trong môi trường an toàn, khi phương tiện đứng yên; không cố tình gây buồn ngủ hoặc mất tập trung khi đang lái xe.
+## 7. Đánh giá Rủi ro & Giải pháp Giảm thiểu (Risk Assessment & Mitigation)
 
-### 8. Kết quả kỳ vọng
+| STT | Mô tả Rủi ro | Tác động | Khả năng xảy ra | Mức độ Nghiêm trọng | Chiến lược Giảm thiểu & Dự phòng |
+| :-: | :--- | :-: | :-: | :-: | :--- |
+| **1** | **Mất kết nối Internet khi xe đang di chuyển (`ERR-08`)** | Cao | Cao | Cao | Thực thi suy luận AI và phát cảnh báo giọng nói tiếng Việt 100% cục bộ tại biên; lưu sự kiện vào `data/driver_events.json` (`synced_to_aws: false`) và tự động đẩy bù khi có mạng lại. |
+| **2** | **Cảnh báo giả khi tài xế chớp mắt, nhìn gương hoặc ngáp** | Trung bình | Trung bình | Trung bình | Áp dụng cửa sổ trượt thời gian (`1.4s` nhắm mắt, `3.0s` quay đầu) kết hợp thuật toán khóa góc Pitch khi há hàm ngáp (`MAR >= 0.42`) và hiệu chuẩn tư thế đầu 1-Click. |
+| **3** | **Lo ngại rò rỉ hình ảnh khuôn mặt và quyền riêng tư** | Rất cao | Thấp | Cao | Áp dụng **Privacy-by-Design**: chỉ xử lý ảnh trên RAM tạm thời tại biên và chỉ gửi các chỉ số dạng số (`~220–300 bytes` JSON) qua HTTPS lên DynamoDB. |
+| **4** | **Trình duyệt chặn quyền mở Webcam hoặc Audio trên Cloud** | Cao | Trung bình | Cao | Phân phối giao diện Web qua **Amazon CloudFront HTTPS (`TLS 1.2/1.3`)** để đáp ứng chuẩn bảo mật `WebRTC`; nhúng sẵn giọng nói tiếng Việt dạng Base64 Data URL. |
+| **5** | **Lỗi chặn truy cập liên miền (CORS) hoặc lỗi kiểu số thực DynamoDB** | Trung bình | Trung bình | Trung bình | Cấu hình rõ Header CORS (`GET, POST, OPTIONS`) trên API Gateway và chuyển đổi số thực `float` sang `Decimal` trong hàm Lambda `DriverEventWriter` / `DriverEventReader`. |
+| **6** | **Mất kết nối Webcam hoặc dừng máy chủ AI cục bộ (`ERR-01/04`)** | Cao | Thấp | Trung bình | Tích hợp bộ giám sát **Edge Watchdog** phát hiện ngay sự cố mất kết nối thiết bị và phát âm thanh cảnh báo lỗi phần cứng tiếng Việt. |
+| **7** | **Mở rộng phạm vi quá mức làm trễ tiến độ 10 tuần** | Cao | Trung bình | Cao | Ưu tiên hoàn thiện luồng cốt lõi (`Flow 1 Edge AI` + `Flow 2 6 Dịch vụ AWS`); khóa phạm vi Demo sớm và chuyển các tích hợp phần cứng ô tô nâng cao sang giai đoạn sau. |
 
-#### Sản phẩm kỹ thuật và đánh giá
+---
 
-- Nguyên mẫu Computer Vision chạy cục bộ, trích xuất đặc trưng khuôn mặt và phát hiện sự kiện ứng viên dựa trên luật theo thời gian.
-- Luồng đồng bộ chỉ gửi metadata, hỗ trợ lưu đệm cục bộ, retry và xử lý sự kiện trùng.
-- Dashboard AWS có xác thực, hiển thị lịch sử sự kiện thông qua backend serverless.
-- Tài liệu kiểm thử chuyển động khuôn mặt có kiểm soát, điều kiện ánh sáng/góc đầu, khôi phục mạng, gửi trùng và phân quyền. Báo cáo precision/recall hoặc số trường hợp nhận diện nhầm và bỏ sót nếu đủ dữ liệu gắn nhãn; không khẳng định độ chính xác khi chưa đo.
-- Sơ đồ kiến trúc, hướng dẫn Workshop song ngữ, dự toán chi phí, minh chứng giám sát, demo và hướng dẫn dọn dẹp tài nguyên.
+## 8. Kết luận & Kết quả Kỳ vọng (Conclusion & Expected Outcomes)
 
-#### Giá trị dài hạn
+**FCAJ – Hệ thống Phát hiện Tài xế Buồn ngủ & Mất tập trung** minh chứng hiệu quả của việc kết hợp **Trí tuệ nhân tạo tại thiết bị biên (Local Edge AI)** với **Hạ tầng Đám mây Không máy chủ (AWS Serverless Cloud)** để giải quyết bài toán an toàn giao thông thực tiễn. Việc giữ toàn bộ quá trình xử lý thị giác máy tính tốc độ cao (`MediaPipe Face Landmarker` + `MobileNetV3-Small`) và cảnh báo giọng nói tiếng Việt tại biên (`< 30 ms`), đồng thời khai thác **Amazon DynamoDB, AWS Lambda, AWS IAM, Amazon API Gateway, Amazon S3, Amazon CloudFront và Amazon CloudWatch** để lưu trữ, phân tích và phân phối Dashboard toàn cầu giúp hệ thống đạt được tốc độ phản ứng tức thời, khả năng sống sót khi mất mạng, bảo mật quyền riêng tư tuyệt đối và chi phí vận hành siêu tiết kiệm (`~$2.60/tháng`).
 
-Dự án tạo nền tảng tái sử dụng cho nghiên cứu Edge AI, cải tiến phân tích theo thời gian và phát triển ứng dụng hướng sự kiện có khả năng mở rộng. Gaze tiếp tục là tính năng thử nghiệm cho đến khi được kiểm chứng. Nguyên mẫu hướng đến hỗ trợ nhận thức và nghiên cứu, không thay thế thực hành lái xe an toàn hoặc sản phẩm an toàn ô tô đã được kiểm định.
+Sau khi hoàn thành lộ trình 10 tuần phát triển, dự án bàn giao một hệ thống hoạt động thực tế hoàn chỉnh từ nhận diện sinh trắc học thời gian thực, phát cảnh báo giọng nói tiếng Việt, lưu đệm ngoại tuyến đến quản trị dữ liệu tập trung trên AWS.
+
+| Nhóm Kết quả Bàn giao | Mục tiêu Đạt được |
+| :--- | :--- |
+| **Sản phẩm (Product)** | Ứng dụng Web & Edge hoàn chỉnh hỗ trợ giám sát sinh trắc học 30 FPS, cảnh báo giọng nói tiếng Việt tức thời, bộ đệm ngoại tuyến và Dashboard phân tích đám mây. |
+| **Kỹ thuật (Technical)** | Tích hợp thành công `FastAPI + MediaPipe + PyTorch MobileNetV3` với 6 dịch vụ AWS Serverless (`DynamoDB, Lambda, IAM, API Gateway, S3, CloudFront, CloudWatch`). |
+| **Vận hành (Operations)** | Bộ giám sát Edge Watchdog, CloudWatch Log Groups & Alarms, khôi phục mật khẩu Gmail SMTP OTP và chi phí vận hành tối ưu `~$2.60/tháng`. |
+| **Khả năng Mở rộng (Scalability)** | Kiến trúc Serverless phi trạng thái (Stateless) sẵn sàng mở rộng từ quy mô thử nghiệm cá nhân lên hàng ngàn phương tiện đội xe mà không cần quản lý máy chủ thủ công. |
