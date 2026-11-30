@@ -17,9 +17,9 @@ pre: " <b> 1.9. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
+Các ngày trong bảng là mốc kế hoạch đã ghi nhận, không phải ngày xác nhận hoàn thành thực tế. Nội dung kỹ thuật tập trung vào dự án nhóm và việc rà soát tài liệu.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Công việc | Ngày bắt đầu dự kiến | Hạn hoàn thành dự kiến | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Rà soát cấu trúc frontend React 19 và Vite.<br>- tìm hiểu npm run build.<br>- xác định gói dist.<br>- xem xét cấu hình production. | 30/11/2026 | 30/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
 | 3 | - Rà soát lưu trữ trên S3 private.<br>- xác định tài nguyên tĩnh.<br>- tìm hiểu Block Public Access.<br>- xem xét quyền origin của CloudFront OAC. | 01/12/2026 | 01/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
@@ -27,7 +27,7 @@ Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế ho
 | 5 | - Rà soát Dashboard và Cloud Sync.<br>- phân tích GET /events.<br>- tìm hiểu bộ lọc Event History và xuất CSV/JSON.<br>- xem xét trạng thái lỗi và không có dữ liệu. | 03/12/2026 | 03/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
 | 6 | - Rà soát xu hướng theo tuần và phân bố vi phạm.<br>- tìm hiểu biểu đồ rủi ro theo giờ.<br>- đối chiếu luồng dữ liệu frontend và backend.<br>- tổng hợp hướng dẫn hosting trong Workshop. | 04/12/2026 | 04/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/><br><https://vite.dev/> |
 
-### Kết quả tuần 9:
+### Tình trạng dự án và báo cáo tại ngày 30/11/2026:
 
 * Workshop của nhóm mô tả lưu trữ React trên S3 và phân phối HTTPS qua CloudFront OAC.
 * Nhóm đã cung cấp địa chỉ demo chung và mô tả các chức năng Dashboard, Event History và Analytics.

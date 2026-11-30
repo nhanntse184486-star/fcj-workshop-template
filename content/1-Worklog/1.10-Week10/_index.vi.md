@@ -17,9 +17,9 @@ pre: " <b> 1.10. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
+Các ngày trong bảng là mốc kế hoạch đã ghi nhận, không phải ngày xác nhận hoàn thành thực tế. Nội dung kỹ thuật tập trung vào dự án nhóm và việc rà soát tài liệu.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Công việc | Ngày bắt đầu dự kiến | Hạn hoàn thành dự kiến | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Rà soát log group của Lambda.<br>- tìm hiểu metrics lỗi và độ trễ API.<br>- xem xét cảnh báo CloudWatch.<br>- xác định dữ liệu nhạy cảm không nên ghi log. | 07/12/2026 | 07/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
 | 3 | - Rà soát dự toán chung khoảng 2,60 USD/tháng.<br>- đối chiếu sáu nhóm chi phí.<br>- tìm hiểu ngưỡng ngân sách 5 USD.<br>- phân biệt ước tính và chi phí thực tế. | 08/12/2026 | 08/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
@@ -27,7 +27,7 @@ Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế ho
 | 5 | - Tổng hợp Proposal và Workshop chung.<br>- kiểm tra điều hướng song ngữ và đường dẫn ảnh.<br>- rà soát hướng dẫn Cleanup.<br>- giữ tài nguyên dùng chung trong thời gian chấm điểm. | 10/12/2026 | 10/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
 | 6 | - Tổng hợp Worklog, Blog và Event.<br>- cập nhật tự đánh giá và góp ý.<br>- rà soát link demo chung.<br>- chuẩn bị báo cáo đã xuất bản để nộp. | 11/12/2026 | 11/12/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://calculator.aws/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
 
-### Kết quả tuần 10:
+### Tình trạng dự án và báo cáo tại ngày 30/11/2026:
 
 * Proposal chung có kiến trúc, dự toán chi phí và đường dẫn demo; Workshop có hướng dẫn triển khai và Cleanup.
 * Báo cáo thực tập bao gồm 10 tuần, ba blog, ba sự kiện và tài liệu dự án chung bằng hai ngôn ngữ.

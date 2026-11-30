@@ -17,9 +17,9 @@ pre: " <b> 1.6. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
+Các ngày trong bảng là mốc kế hoạch đã ghi nhận, không phải ngày xác nhận hoàn thành thực tế. Nội dung kỹ thuật tập trung vào dự án nhóm và việc rà soát tài liệu.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Công việc | Ngày bắt đầu dự kiến | Hạn hoàn thành dự kiến | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Rà soát luồng AI tại Edge.<br>- tìm hiểu EAR, MAR và Head Pose.<br>- phân tích ngưỡng theo thời gian.<br>- phân biệt cảnh báo tại chỗ và đồng bộ cloud. | 09/11/2026 | 09/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.3-s3-vpc/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://fastapi.tiangolo.com/> |
 | 3 | - Rà soát tệp cảnh báo MP3 tiếng Việt.<br>- tìm hiểu tích hợp âm thanh Base64.<br>- phân tích cơ chế kích hoạt và dừng cảnh báo.<br>- xem xét quyền phát âm thanh của trình duyệt. | 10/11/2026 | 10/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.3-s3-vpc/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://fastapi.tiangolo.com/> |

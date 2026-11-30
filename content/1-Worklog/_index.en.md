@@ -9,7 +9,7 @@ pre: " <b> 1. </b> "
 
 ## Introduction
 
-This worklog covers Weeks 1–10 of the First Cloud AI Journey internship report. The first five weeks focus on AWS foundations, followed by the Driver Drowsiness & Distraction Detection project. The later weeks summarize the shared project in line with the updated Proposal and Workshop.
+This worklog covers Weeks 1–10 of the First Cloud AI Journey internship report. The first five weeks focus on AWS foundations, followed by the Driver Drowsiness & Distraction Detection project. The later weeks summarize the shared project in line with the updated Proposal and Workshop. Weekly schedules are planned milestones; the reported results reflect the project and documentation status available at the time of reporting.
 
 ## Weekly worklogs
 
@@ -18,7 +18,7 @@ This worklog covers Weeks 1–10 of the First Cloud AI Journey internship report
 - [**Week 3: EC2, EBS, S3, RDS and DynamoDB**](./1.3-week3/)
 - [**Week 4: High availability, monitoring and serverless**](./1.4-week4/)
 - [**Week 5: IaC, DevOps, containers, data analytics and AI/ML**](./1.5-week5/)
-- [**Week 6: Vietnamese voice alerts and offline event buffering**](./1.6-week6/)
+- [**Week 6: Edge AI, Vietnamese voice alerts, watchdog and offline buffering**](./1.6-week6/)
 - [**Week 7: DynamoDB, AWS Lambda and IAM**](./1.7-week7/)
 - [**Week 8: API Gateway, application authentication and Gmail OTP**](./1.8-week8/)
 - [**Week 9: S3, CloudFront HTTPS and dashboard analytics**](./1.9-week9/)

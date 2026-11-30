@@ -50,9 +50,3 @@ pre: " <b> 1.3. </b> "
 * Understood how applications can combine compute, object storage, and databases.
 * Improved the ability to select AWS services based on technical requirements and expected cost.
 * Established the foundational knowledge needed to explore highly available and serverless architectures.
-
-**Learning Evidence:**
-
-* EC2 and EBS study notes or lab evidence: [Add reference].
-* S3 and database comparison notes: [Add reference].
-* Sample application architecture diagram: [Add reference].

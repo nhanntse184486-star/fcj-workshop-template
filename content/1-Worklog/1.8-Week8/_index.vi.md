@@ -17,9 +17,9 @@ pre: " <b> 1.8. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
+Các ngày trong bảng là mốc kế hoạch đã ghi nhận, không phải ngày xác nhận hoàn thành thực tế. Nội dung kỹ thuật tập trung vào dự án nhóm và việc rà soát tài liệu.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Công việc | Ngày bắt đầu dự kiến | Hạn hoàn thành dự kiến | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Rà soát cấu hình HTTP API.<br>- xác định POST /events và GET /events.<br>- tìm hiểu tích hợp Lambda.<br>- phân tích luồng request và response. | 23/11/2026 | 23/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/apigateway/> |
 | 3 | - Tìm hiểu cấu hình CORS.<br>- xem xét GET, POST và OPTIONS.<br>- rà soát origin và header được phép.<br>- phân tích lỗi tích hợp trình duyệt. | 24/11/2026 | 24/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/apigateway/> |

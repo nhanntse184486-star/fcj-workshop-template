@@ -24,8 +24,8 @@ pre: " <b> 1.2. </b> "
 | 2   | - Review the Shared Responsibility Model and AWS security fundamentals.<br>- Study AWS IAM and identity-based access management.<br>- Compare IAM Users, User Groups, Roles, and Policies.<br>- Understand the principle of least privilege.<br>- Review MFA and account security recommendations.                                                                                                   | 12/10/2026 | 12/10/2026      |
 | 3   | - Study IAM policy structure and JSON-based policy documents.<br>- Learn about Effect, Action, Resource, and Condition elements.<br>- Compare identity-based policies and resource-based policies.<br>- Understand the purpose of IAM Roles for AWS services.<br>- Analyze basic permission scenarios involving EC2 and S3.                                              | 13/10/2026 | 14/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
 | 4   |  - Review networking concepts, including IP addressing, CIDR blocks, and subnet masks.<br>- Study Amazon VPC and logical network isolation.<br>- Learn about Public and Private Subnets.<br>- Understand the relationship between VPCs, Subnets, and Availability Zones.<br>- Analyze a basic two-tier VPC architecture. | 15/10/2026 | 15/10/2026     | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Study Route Tables and traffic routing within a VPC.<br>- Understand Internet Gateway and NAT Gateway use cases.<br>- Learn about Security Groups and Network ACLs.<br>- Compare stateful and stateless traffic filtering.<br>- Review common network connectivity problems and their possible causes.                            | 16/12/2026 | 17/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - Review IAM and VPC concepts through a sample cloud architecture.<br>- Analyze how IAM permissions and network security controls work together.<br>- Examine a scenario involving an application server in a private subnet.<br>- Identify security recommendations for limiting unnecessary access.<br>- Summarize the week’s learning outcomes.                                                                                     | 18/10/2026 | 19/10/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| 5   | - Study Route Tables and traffic routing within a VPC.<br>- Understand Internet Gateway and NAT Gateway use cases.<br>- Learn about Security Groups and Network ACLs.<br>- Compare stateful and stateless traffic filtering.<br>- Review common network connectivity problems and their possible causes.                            | 16/10/2026 | 17/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
+| 6   | - Review IAM and VPC concepts through a sample cloud architecture.<br>- Analyze how IAM permissions and network security controls work together.<br>- Examine a scenario involving an application server in a private subnet.<br>- Identify security recommendations for limiting unnecessary access.<br>- Summarize the week’s learning outcomes.                                                                                     | 18/10/2026 | 19/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
 
 
 ### Week 2 Achievements:
@@ -48,9 +48,3 @@ pre: " <b> 1.2. </b> "
 * Understood how Security Groups and NACLs differ in their behavior and scope.
 * Improved the ability to analyze AWS architecture diagrams and basic network connectivity requirements.
 * Established a foundation for deploying EC2 Instances and other AWS resources securely.
-
-**Learning Evidence:**
-
-* IAM learning notes or policy examples: [Add reference].
-* VPC architecture diagram or lab evidence: [Add reference].
-* Weekly security and networking summary: [Add reference].

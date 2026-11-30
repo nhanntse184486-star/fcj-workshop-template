@@ -17,9 +17,9 @@ pre: " <b> 1.7. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-Bảng giữ lịch đã ghi trong Worklog trước dưới dạng mốc kế hoạch; ngày hoàn thành thực tế theo từng ngày chưa được ghi nhận riêng. Nội dung kỹ thuật trình bày dự án chung và phần rà soát tài liệu của tôi.
+Các ngày trong bảng là mốc kế hoạch đã ghi nhận, không phải ngày xác nhận hoàn thành thực tế. Nội dung kỹ thuật tập trung vào dự án nhóm và việc rà soát tài liệu.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Công việc | Ngày bắt đầu dự kiến | Hạn hoàn thành dự kiến | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Rà soát kiến trúc serverless tại Singapore.<br>- tìm hiểu DynamoDB On-Demand.<br>- xác định khóa driver_id và timestamp.<br>- xem xét cấu trúc metadata sự kiện. | 16/11/2026 | 16/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/amazondynamodb/><br><https://docs.aws.amazon.com/lambda/> |
 | 3 | - Tìm hiểu bảng DriverMonitoringEvents.<br>- rà soát partition key và sort key.<br>- phân tích các kiểu truy vấn sự kiện.<br>- ghi nhận yêu cầu lưu trữ. | 17/11/2026 | 17/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/2-proposal/><br><https://docs.aws.amazon.com/amazondynamodb/><br><https://docs.aws.amazon.com/lambda/> |

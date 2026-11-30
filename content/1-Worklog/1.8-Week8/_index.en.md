@@ -17,9 +17,9 @@ pre: " <b> 1.8. </b> "
 
 ### Tasks to be carried out this week:
 
-The table retains the report’s previously recorded schedule as planning milestones; actual daily completion dates are not independently recorded. Technical activities describe the group project and my review of its documentation.
+The dates in the table are scheduled milestones, not confirmed completion dates. The technical activities focus on the group project and documentation review.
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | Task | Planned Start Date | Target Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
 | 2 | - Review HTTP API configuration.<br>- identify POST /events and GET /events.<br>- study Lambda integrations.<br>- examine request and response flow. | 23/11/2026 | 23/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/><br><https://docs.aws.amazon.com/apigateway/> |
 | 3 | - Study CORS configuration.<br>- examine GET, POST and OPTIONS.<br>- review approved origins and headers.<br>- consider browser integration failures. | 24/11/2026 | 24/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/5-workshop/5.4-s3-onprem/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/><br><https://docs.aws.amazon.com/apigateway/> |

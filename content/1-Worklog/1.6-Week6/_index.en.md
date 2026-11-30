@@ -17,9 +17,9 @@ pre: " <b> 1.6. </b> "
 
 ### Tasks to be carried out this week:
 
-The table retains the report’s previously recorded schedule as planning milestones; actual daily completion dates are not independently recorded. Technical activities describe the group project and my review of its documentation.
+The dates in the table are scheduled milestones, not confirmed completion dates. The technical activities focus on the group project and documentation review.
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | Task | Planned Start Date | Target Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
 | 2 | - Review the local AI data flow.<br>- study EAR, MAR and head pose.<br>- examine temporal thresholds.<br>- distinguish local alerts from cloud synchronization. | 09/11/2026 | 09/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/5-workshop/5.3-s3-vpc/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/><br><https://fastapi.tiangolo.com/> |
 | 3 | - Review Vietnamese MP3 alert assets.<br>- study Base64 audio integration.<br>- examine alert activation and stopping logic.<br>- consider browser audio permissions. | 10/11/2026 | 10/11/2026 | <https://nhanntse184486-star.github.io/fcj-workshop-template/en/5-workshop/5.3-s3-vpc/><br><https://nhanntse184486-star.github.io/fcj-workshop-template/en/2-proposal/><br><https://fastapi.tiangolo.com/> |
