@@ -23,7 +23,7 @@ When a hazardous behavior exceeds safety time thresholds, the Edge application t
 
 ### 1.3. Functional Scope
 - Driver registration, `SHA-256` credential authentication, session management, and Gmail SMTP 6-digit OTP password recovery synchronized with AWS DynamoDB.
-- Real-time 30 FPS webcam capture and hybrid computer vision inference combining **Google MediaPipe Face Landmarker** (478 3D facial landmarks + $4 \times 4$ transformation matrix) and **PyTorch MobileNetV3-Small** ($64 \times 64$ eye-state classification).
+- Real-time 30 FPS webcam capture and hybrid computer vision inference combining **Google MediaPipe Face Landmarker** (478 3D facial landmarks + 4 × 4 transformation matrix) and **PyTorch MobileNetV3-Small** (64 × 64 eye-state classification).
 - Real-time extraction of **Eye Aspect Ratio (`EAR`)**, **Mouth Aspect Ratio (`MAR`)**, and **3D Head Pose (`Pitch, Yaw, Roll`)** with one-click neutral posture calibration and jaw-drop pitch compensation during yawning.
 - Multi-tier native **Vietnamese Voice Alert system** (`< 30 ms` response) with instant `0 ms` cutoff when the driver's eyes reopen (`EAR >= 0.195`) and **Edge Watchdog** hardware fault detection.
 - Local offline event buffering (`data/driver_events.json`) with automatic background retry synchronization (`ERR-08`) when Internet connectivity is restored.
@@ -43,7 +43,7 @@ Design, build, and deploy the **FCAJ Hybrid Edge–Cloud Driver Drowsiness & Dis
 
 ### 2.2. Specific Objectives
 - Achieve real-time facial landmark and eye-state inference on standard CPU/GPU laptops with per-frame latency under `25–30 ms`.
-- Accurately detect **Prolonged Eye Closure** (`EAR < 0.195` for $\ge 1.4\text{s}$), **Yawning** (`MAR >= 0.50` for $\ge 0.70\text{s}$), and **Head Pose Distraction** (`|Yaw| >= 19.5°` or `|Pitch| >= 11.5°` while mouth closed for $\ge 3.0\text{s}$).
+- Accurately detect **Prolonged Eye Closure** (`EAR < 0.195` for at least 1.4 s), **Yawning** (`MAR >= 0.50` for at least 0.70 s), and **Head Pose Distraction** (`|Yaw| >= 19.5°` or `|Pitch| >= 11.5°` while mouth closed for at least 3.0 s).
 - Eliminate false head-down distraction alerts when a driver yawns via jaw-drop pitch compensation (`MAR >= 0.42`).
 - Deliver immediate native **Vietnamese Voice Alerts** that stop instantaneously (`0 ms`) once the driver returns to a safe state.
 - Guarantee **100% offline alert survivability** during network outages via `data/driver_events.json` and automatic cloud resynchronization upon reconnection.
@@ -54,7 +54,7 @@ Design, build, and deploy the **FCAJ Hybrid Edge–Cloud Driver Drowsiness & Dis
 
 | Criteria Category | Target Deliverable |
 | :--- | :--- |
-| **Edge AI Flow (Flow 1)** | End-to-end 30 FPS webcam capture $\rightarrow$ `MediaPipe + MobileNetV3` inference $\rightarrow$ Temporal `DriverStateEngine` $\rightarrow$ Vietnamese voice alert (`< 30 ms`) & local JSON buffer. |
+| **Edge AI Flow (Flow 1)** | End-to-end 30 FPS webcam capture → `MediaPipe + MobileNetV3` inference → Temporal `DriverStateEngine` → Vietnamese voice alert (`< 30 ms`) & local JSON buffer. |
 | **Cloud Sync Flow (Flow 2)** | Automatic asynchronous `POST /events` ingestion and `GET /events` retrieval (up to `5,000` records) across API Gateway, Lambda, and DynamoDB. |
 | **Security & Privacy** | CloudFront HTTPS enforcement for WebRTC camera access, Least-Privilege IAM Execution Roles, `SHA-256` password hashing, and zero raw image upload to AWS. |
 | **Cloud Deployment** | Live production web application on **Amazon CloudFront (`https://di8pw2yp8likv.cloudfront.net`)** backed by S3, API Gateway (`o0ffwvi2v5`), Lambda, and DynamoDB. |
@@ -77,7 +77,7 @@ Drivers strongly resist continuous uploading of raw cabin video to external clou
 Simple single-frame threshold detectors trigger annoying false alarms when a driver blinks normally, glances briefly at rear-view mirrors, or opens their mouth wide to yawn (which shifts the chin downward and mimics a head-down pitch angle). **FCAJ** combines a temporal sliding-window `DriverStateEngine` (`1.4s` eye closure, `3.0s` head rotation) with jaw-drop pitch suppression during yawning.
 
 ### 3.5. High Idle Infrastructure Cost of Traditional Cloud Servers
-Provisioning 24/7 Amazon EC2 GPU instances (`g4dn.xlarge` $\approx \$380/\text{month}$) and managed relational databases (`Amazon RDS`) for bursty driver event logs wastes budget during idle hours. **FCAJ** utilizes a **100% Serverless AWS architecture** (**API Gateway + Lambda + DynamoDB On-Demand + S3 + CloudFront**), reducing monthly cloud operating costs to approximately **`$2.60/month`**.
+Provisioning 24/7 Amazon EC2 GPU instances (`g4dn.xlarge` at approximately $380/month) and managed relational databases (`Amazon RDS`) for bursty driver event logs wastes budget during idle hours. **FCAJ** utilizes a **100% Serverless AWS architecture** (**API Gateway + Lambda + DynamoDB On-Demand + S3 + CloudFront**), reducing monthly cloud operating costs to approximately **`$2.60/month`**.
 
 ### 3.6. Browser WebRTC Camera & Audio Security Restrictions
 Modern browsers block `navigator.mediaDevices.getUserMedia` (Webcam) on insecure `HTTP` websites. **FCAJ** delivers the React SPA through **Amazon CloudFront with SSL/TLS HTTPS**, ensuring seamless camera and Web Audio API permissions across devices.
@@ -99,10 +99,10 @@ Modern browsers block `navigator.mediaDevices.getUserMedia` (Webcam) on insecure
 
 | Component | Role in the FCAJ System |
 | :--- | :--- |
-| **Edge AI Vision Engine (Flow 1)** | **Python 3.12, FastAPI, OpenCV, Google MediaPipe Face Landmarker, PyTorch MobileNetV3-Small** extracting 478 3D landmarks, classifying $64 \times 64$ eye crops, and computing `EAR`, `MAR`, and `3D Head Pose`. |
+| **Edge AI Vision Engine (Flow 1)** | **Python 3.12, FastAPI, OpenCV, Google MediaPipe Face Landmarker, PyTorch MobileNetV3-Small** extracting 478 3D landmarks, classifying 64 × 64 eye crops, and computing `EAR`, `MAR`, and `3D Head Pose`. |
 | **Temporal Driver State Engine (Flow 1)** | Evaluates continuous duration thresholds (`1.4s` eye closure, `0.70s` yawning, `3.0s` head distraction), applies jaw-drop compensation, and logs CSV research features + `data/driver_events.json`. |
 | **Frontend Dashboard & Voice Alert UI** | **React 19 + Vite** SPA providing the live `Edge Monitor`, embedded Base64 native **Vietnamese Voice Alerts**, `Edge Watchdog`, `Dashboard`, `Event History`, and `Analytics` charts. |
-| **Amazon CloudFront (AWS Service 1)** | Global CDN (`Distribution ID: E1KN2MX5SSCDN2` $\rightarrow$ `https://di8pw2yp8likv.cloudfront.net`) enforcing `Redirect HTTP to HTTPS` with Origin Access Control (OAC). |
+| **Amazon CloudFront (AWS Service 1)** | Global CDN (`Distribution ID: E1KN2MX5SSCDN2` → `https://di8pw2yp8likv.cloudfront.net`) enforcing `Redirect HTTP to HTTPS` with Origin Access Control (OAC). |
 | **Amazon S3 (AWS Service 2)** | Private object storage bucket (`fcaj-driver-monitoring-phuong2026`) hosting the compiled React production bundle (`dist/`, `index.html`, `assets/`, `audio/`). |
 | **Amazon API Gateway (AWS Service 3)** | Managed HTTP API (`fcaj-driver-monitoring-api`, `ID: o0ffwvi2v5`) exposing `POST /events` and `GET /events` endpoints with CORS preflight (`OPTIONS`) support. |
 | **AWS Lambda & IAM (AWS Service 4)** | Two serverless `Python 3.12` functions (`DriverEventWriter` and `DriverEventReader`) operating under least-privilege **AWS IAM Execution Roles**. |
@@ -119,7 +119,7 @@ Modern browsers block `navigator.mediaDevices.getUserMedia` (Webcam) on insecure
 ### 4.4. Overall Architecture Diagram
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/shared-project/fcaj-architecture-diagram.jpg" alt="Target Hybrid Edge-Cloud Architecture for FCAJ Driver Drowsiness and Distraction Detection System" style="width: 95%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/proposal-huy/33.png" alt="Target Hybrid Edge-Cloud Architecture for FCAJ Driver Drowsiness and Distraction Detection System" style="width: 95%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 1. Target Hybrid Edge-Cloud Architecture for the FCAJ Driver Drowsiness & Distraction Detection System.</em></p>
 </div>
 
