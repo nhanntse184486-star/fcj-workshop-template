@@ -17,7 +17,7 @@ chapter: false
 
 &emsp; **Ngành:** TRÍ TUỆ NHÂN TẠO
 
-&emsp; **Lớp:** FALL 2026
+&emsp; **Lớp:** FCAJ - FPT - Season 4
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
