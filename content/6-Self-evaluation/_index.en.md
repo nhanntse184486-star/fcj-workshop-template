@@ -7,45 +7,61 @@ pre: " <b> 6. </b> "
 draft: false
 ---
 
-### Internship Overview
+## 1. Reflection on my internship
 
-During my ten weeks in the **First Cloud AI Journey (FCAJ)** program at AWS, I expanded my knowledge of cloud computing and applied my Artificial Intelligence studies at FPT University to the development of a practical system. My learning progressed from AWS fundamentals, security, networking, storage, and computing to designing and deploying an application that combines AI and cloud technologies.
+Over the ten weeks documented in my **First Cloud AI Journey (FCAJ)** report, my understanding of artificial intelligence has expanded from model-level development to the design of a complete application. As an IT student specializing in AI at FPT University, I was particularly interested in how an intelligent system can continue to serve users when network connectivity, security and operating costs become practical constraints.
 
-The **Driver Drowsiness & Distraction Detection** group project was a major outcome of the internship. The shared solution combines local computer vision and Vietnamese voice alerts with AWS serverless event storage and a web dashboard. Its updated design uses MediaPipe, MobileNetV3-Small, FastAPI, React and the AWS services documented in our Proposal and Workshop. My contribution to the group report includes consolidating technical content, maintaining the bilingual website and reviewing the project workflow. Through this collaboration, I gained a better understanding of integration, privacy, access permissions and cloud operating costs.
+Our group project, **Driver Drowsiness & Distraction Detection**, gave me a concrete context for this learning. The shared solution combines local computer vision with AWS cloud services: the Edge component analyzes facial features using OpenCV, MediaPipe and MobileNetV3-Small, while the cloud component receives event metadata through API Gateway and Lambda, stores records in DynamoDB and supports a React dashboard delivered through S3 and CloudFront. CloudWatch and IAM provide important foundations for monitoring and access control.
 
-In addition to the project, maintaining a worklog and collaborating on three technical blog articles helped me consolidate my knowledge, improve my ability to read English technical documentation, and communicate technical concepts in both languages.
+My focus in this report has been understanding the interaction between these components, consolidating the group's technical materials and maintaining the bilingual internship website. The project architecture represents the collective work of our team, not an individual implementation that I claim to have completed alone. The weekly logs, three technical blog entries and three event reports also help me connect technical learning with professional development.
 
-### Self-Assessment Table
+## 2. Self-assessment criteria
 
-| No. | Criterion | Assessment | Good | Fair | Average |
+The following table reflects my current abilities and the areas where I still need to improve.
+
+| No. | Criterion | Personal reflection | Good | Fair | Average |
 | --- | --- | --- | :---: | :---: | :---: |
-| 1 | **Professional knowledge and skills** | Applied AI and AWS services to an integrated project. | ✅ | ☐ | ☐ |
-| 2 | **Learning ability** | Studied technical documentation and explored new technologies independently. | ✅ | ☐ | ☐ |
-| 3 | **Initiative** | Explored solutions to technical problems during implementation. | ✅ | ☐ | ☐ |
-| 4 | **Responsibility** | Focused on completing the project and its documentation. | ✅ | ☐ | ☐ |
-| 5 | **Discipline** | Need to improve time management and maintain a consistent office attendance schedule. | ☐ | ✅ | ☐ |
-| 6 | **Willingness to improve** | Intend to continue developing cloud and AI capabilities. | ✅ | ☐ | ☐ |
-| 7 | **Communication** | Developed skills in explaining ideas and architecture clearly. | ☐ | ✅ | ☐ |
-| 8 | **Teamwork** | Collaborated on project documentation and technical blog content with the group. | ✅ | ☐ | ☐ |
-| 9 | **Professional conduct** | Emphasized clear documentation and information security awareness. | ✅ | ☐ | ☐ |
-| 10 | **Problem-solving** | Approached technical issues systematically; need to strengthen root-cause analysis. | ☐ | ✅ | ☐ |
-| 11 | **Project and team contribution** | Contributed to the group project documentation and maintained my bilingual internship report. | ✅ | ☐ | ☐ |
-| 12 | **Overall assessment** | Achieved learning objectives and applied knowledge to a practical product. | ✅ | ☐ | ☐ |
+| 1 | **Professional knowledge and skills** | I can explain how local AI inference, event APIs, cloud storage and a monitoring dashboard fit into one system, rather than treating them as separate technologies. | ✅ | ☐ | ☐ |
+| 2 | **Learning ability** | I use technical documentation, practical exercises and project materials to build my understanding of unfamiliar services and review what I have learned. | ✅ | ☐ | ☐ |
+| 3 | **Initiative** | I actively revisit architectural decisions and identify gaps in the report, including outdated service descriptions, image paths and bilingual content. | ✅ | ☐ | ☐ |
+| 4 | **Responsibility** | I take responsibility for my internship report, including ten weekly logs, three blog entries, three event reports and the presentation of our shared project. | ✅ | ☐ | ☐ |
+| 5 | **Discipline and time management** | I need to distribute review and documentation tasks more evenly throughout the internship instead of concentrating revisions near the submission deadline. | ☐ | ✅ | ☐ |
+| 6 | **Willingness to improve** | I am willing to revise the report when the group architecture changes and use inconsistencies as an opportunity to strengthen my understanding. | ✅ | ☐ | ☐ |
+| 7 | **Communication** | Writing technical explanations in both languages has improved my ability to organize ideas. I still need to practice concise explanations and live demonstrations. | ☐ | ✅ | ☐ |
+| 8 | **Teamwork** | I contribute to shared technical documentation and compare my report with the agreed project design while respecting the division of responsibilities. | ✅ | ☐ | ☐ |
+| 9 | **Professional conduct** | I recognize the importance of protecting user information, documenting work accurately and using cloud resources responsibly. | ✅ | ☐ | ☐ |
+| 10 | **Problem-solving** | I can investigate documentation and publishing problems step by step; I need more practice tracing application failures through logs and reproducible tests. | ☐ | ✅ | ☐ |
+| 11 | **Contribution to the project and team** | My contribution includes consolidating the shared technical materials, reviewing the system workflow and maintaining my bilingual internship website. | ✅ | ☐ | ☐ |
+| 12 | **Overall assessment** | I have built a stronger foundation for continued study in AI and cloud computing, while recognizing the need for deeper independent deployment and testing experience. | ✅ | ☐ | ☐ |
 
-### Strengths
+## 3. What I learned from the project
 
-- Ability to learn independently and connect AI knowledge with cloud system components.
-- A design mindset that considers security, privacy, and scalability.
-- Ability to consolidate technical knowledge through worklogs, blogs, and project documentation.
+### 3.1. Design around the user's needs
 
-### Areas for Improvement
+For driver monitoring, a timely warning is more valuable than simply collecting a large amount of data. Keeping detection and voice alerts at the Edge allows the core monitoring workflow to be designed independently of a continuous cloud connection. Cloud synchronization can then support historical analysis and centralized monitoring. This division of responsibilities is an important lesson for future AI applications.
 
-- Manage time more effectively and maintain consistent study and office attendance schedules.
-- Improve testing, log analysis, troubleshooting, and data-driven system performance evaluation.
-- Continue studying ways to improve detection reliability under different lighting conditions and viewing angles.
-- Strengthen technical English communication and solution presentation skills.
-- Develop further knowledge of Infrastructure as Code, CI/CD, and AWS cost optimization.
+### 3.2. Understand the complete data journey
 
-### Conclusion
+Following the architecture from event creation to the dashboard helped me understand why API contracts, data formats, access permissions and monitoring must be considered together. DynamoDB, Lambda and API Gateway each serve a different purpose. A change in one component can affect the other components, so technical documentation should reflect the same agreed version of the system.
 
-FCAJ helped me develop a more comprehensive approach to system development, extending beyond AI algorithms to infrastructure, integration, security, and operations. This experience provides a valuable foundation for further professional development and my future career in information technology, AI, and cloud computing.
+### 3.3. Treat cost and privacy as design requirements
+
+The group's architecture uses event metadata instead of uploading raw camera footage to the cloud. This approach illustrates how privacy and bandwidth requirements can influence technical choices. Reviewing the cost estimate also helped me understand that serverless services are not automatically free: requests, stored data, logging and other usage can still generate charges.
+
+### 3.4. Make technical work understandable to others
+
+Maintaining the report with Hugo, Git and GitHub Pages required attention to language versions, folder structure, links and images. I learned that a useful technical report must be consistent with the project itself and allow readers to follow the reasoning behind each component. Documentation is part of engineering work, not merely an administrative task at the end.
+
+## 4. Personal development priorities
+
+| Area | Next action | How I will evaluate progress |
+| --- | --- | --- |
+| Independent deployment | Build a small serverless event-processing lab and document the configuration. | Reproduce the deployment and cleanup from my own instructions. |
+| AI evaluation | Design test cases for lighting, camera angle and different driver behaviors. | Record false alerts and missed detections instead of relying only on visual impressions. |
+| Troubleshooting | Practice following an event through API responses, Lambda logs and DynamoDB records. | Explain the cause of a failure and verify the fix with a repeatable test. |
+| Time management | Review tasks and supporting evidence at the end of each week. | Reduce incomplete documentation and last-minute corrections. |
+| Technical communication | Prepare a short architecture explanation and demo in English. | Present the system clearly without relying on a full written script. |
+
+## 5. Overall reflection
+
+FCAJ has helped me identify the direction in which I want to develop: combining AI engineering with practical cloud infrastructure. My most important progress is the ability to consider an application as a complete system with technical, operational and user-facing requirements. I intend to build on this foundation by improving independent implementation, measurement-based testing and professional communication.
